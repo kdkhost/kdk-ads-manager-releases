@@ -1,28 +1,28 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.29.5",
-    "tag": "v1.29.5",
+    "versao": "1.29.6",
+    "tag": "v1.29.6",
     "prerelease": false,
-    "publicado_em": "2026-11-28T09:59:59-03:00",
-    "notas": "### Adicionado / Alterado\n- **Repositório de código privado + canal público exclusivo para distribuição de atualizações (`kdkhost/kdk-ads-manager-releases`, `scripts/publish_release.py`, `backend/updater_routes.py`):**\n  - Repositório de código-fonte (`gestor-de-trafego-kdkmanegeads`) alterado para **Privado** (`PRIVATE`), protegendo todo o código-fonte.\n  - Criado canal público exclusivo para releases/binários (`kdkhost/kdk-ads-manager-releases`, apenas `updates.json` e `.exe`) para que qualquer máquina de usuário consiga consultar novas versões e baixar o instalador portátil automaticamente sem exigir login/token GitHub e sem depender da cota de 60 req/h da API.\n- Versão elevada para `1.29.5`.\n\n### Corrigido\n- **Detecção real, notificação e execução automática de atualizações (`backend/updater_routes.py`, `frontend/src/App.tsx`, `frontend/src/pages/Configuracoes.tsx`):**\n  - Verificação agora combina manifesto `updates.json` (com cache-buster), redirect web `/releases/latest` (sem atraso de CDN), API GitHub Releases e suporte a token local opcional, retornando `erro_verificacao` explícito quando offline ou bloqueado (em vez de exibir falsamente *“Sistema atualizado na versão mais recente”*).\n  - Com **atualização automática ativada**, versões anteriores detectam a atualização no login, a cada 2 minutos ou ao focar a janela: se **não houver anúncios não salvos**, o sistema baixa o novo `.exe`, substitui e reinicia sozinho automaticamente; se **houver anúncios não salvos**, solicita ao usuário que salve antes e dispara a atualização automática imediatamente assim que o últi",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.5/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.5",
-    "sha256": "d44d53801dd242081dd4937128b117a0e26991da3730103d179c3aee2ac4cf4c"
+    "publicado_em": "2026-11-28T10:51:09-03:00",
+    "notas": "### Corrigido\n- **Tela escura permanente ao abrir o aplicativo já logado (`Minified React error #310`):** movidos os hooks `useCallback` (`handleSolicitarAtualizacao` e `handleAtualizacaoSincronizada`) em `frontend/src/App.tsx` para antes dos retornos condicionais `if (verificandoSessao)` e `if (!usuario)`, restaurando a renderização imediata do Dashboard após o auto-login.\n\n### Alterado\n- Versão elevada para `1.29.6`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.6/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.6",
+    "sha256": "9eca55e3e87a4a5f85b82e15a3de98ad4120f246aa4e98a1248882a945a6cec2"
   },
   "antecipada": {
-    "versao": "1.29.5",
-    "tag": "v1.29.5",
+    "versao": "1.29.6",
+    "tag": "v1.29.6",
     "prerelease": false,
-    "publicado_em": "2026-11-28T09:59:59-03:00",
-    "notas": "### Adicionado / Alterado\n- **Repositório de código privado + canal público exclusivo para distribuição de atualizações (`kdkhost/kdk-ads-manager-releases`, `scripts/publish_release.py`, `backend/updater_routes.py`):**\n  - Repositório de código-fonte (`gestor-de-trafego-kdkmanegeads`) alterado para **Privado** (`PRIVATE`), protegendo todo o código-fonte.\n  - Criado canal público exclusivo para releases/binários (`kdkhost/kdk-ads-manager-releases`, apenas `updates.json` e `.exe`) para que qualquer máquina de usuário consiga consultar novas versões e baixar o instalador portátil automaticamente sem exigir login/token GitHub e sem depender da cota de 60 req/h da API.\n- Versão elevada para `1.29.5`.\n\n### Corrigido\n- **Detecção real, notificação e execução automática de atualizações (`backend/updater_routes.py`, `frontend/src/App.tsx`, `frontend/src/pages/Configuracoes.tsx`):**\n  - Verificação agora combina manifesto `updates.json` (com cache-buster), redirect web `/releases/latest` (sem atraso de CDN), API GitHub Releases e suporte a token local opcional, retornando `erro_verificacao` explícito quando offline ou bloqueado (em vez de exibir falsamente *“Sistema atualizado na versão mais recente”*).\n  - Com **atualização automática ativada**, versões anteriores detectam a atualização no login, a cada 2 minutos ou ao focar a janela: se **não houver anúncios não salvos**, o sistema baixa o novo `.exe`, substitui e reinicia sozinho automaticamente; se **houver anúncios não salvos**, solicita ao usuário que salve antes e dispara a atualização automática imediatamente assim que o últi",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.5/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.5",
-    "sha256": "d44d53801dd242081dd4937128b117a0e26991da3730103d179c3aee2ac4cf4c"
+    "publicado_em": "2026-11-28T10:51:09-03:00",
+    "notas": "### Corrigido\n- **Tela escura permanente ao abrir o aplicativo já logado (`Minified React error #310`):** movidos os hooks `useCallback` (`handleSolicitarAtualizacao` e `handleAtualizacaoSincronizada`) em `frontend/src/App.tsx` para antes dos retornos condicionais `if (verificandoSessao)` e `if (!usuario)`, restaurando a renderização imediata do Dashboard após o auto-login.\n\n### Alterado\n- Versão elevada para `1.29.6`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.6/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.6",
+    "sha256": "9eca55e3e87a4a5f85b82e15a3de98ad4120f246aa4e98a1248882a945a6cec2"
   },
   "ultimo_commit": {
-    "sha": "5efd989",
-    "mensagem": "fix(v1.29.5): tornar repo privado e corrigir auto-atualizacao via canal de releases",
-    "data": "2026-11-28T09:59:59-03:00"
+    "sha": "04e153b",
+    "mensagem": "fix(app): corrigir tela escura ao abrir logado (React error #310 — hooks após return condicional) (v1.29.6)",
+    "data": "2026-11-28T10:51:09-03:00"
   }
 }
