@@ -1,42 +1,44 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.30.1",
-    "tag": "v1.30.1",
+    "versao": "1.30.2",
+    "tag": "v1.30.2",
     "prerelease": false,
-    "publicado_em": "2026-11-28T18:30:02-03:00",
-    "notas": "### Corrigido\n- **Travamento no terminal preto (`find \"<PID>\"`) durante reinício da auto-atualização no Windows (`backend/updater_routes.py`):**\n  - Substituído o script `.bat` (que abria o Windows Terminal por combinar `DETACHED_PROCESS` + `CREATE_NO_WINDOW` e entrava em loop infinito com `find` + `timeout` sem stdin) por um script PowerShell 100% oculto (`aplicar_update.ps1` com `CREATE_NO_WINDOW` e `-WindowStyle Hidden`).\n  - Adicionado limite de espera (8s) + encerramento limpo de PID/PPID órfãos, 20 tentativas de substituição com rollback automático e reinício imediato da nova versão sem nenhuma janela preta.\n\n### Alterado\n- Versão elevada para `1.30.1`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.1/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.30.1",
-    "sha256": "bc10d09fff8bb964d482ef524c258a75e3f8e4e3ac63e7592a87ec4632101563",
+    "publicado_em": "2026-11-28T18:37:17-03:00",
+    "notas": "### Adicionado\n- **Blindagem de build Windows contra falsos positivos de antivírus (`KDK_Ads_Manager_Portable.spec`, `packaging/windows/KDK_Ads_Manager.manifest`, `scripts/assinar_exe.py`, `docs/ASSINATURA_DIGITAL_ANTIVIRUS.md`):**\n  - Embutido bloco PE `VERSIONINFO` completo sincronizado com `APP_VERSION` (`KDKHost Solucoes`, `KDK Ads Manager`, descrição, copyright e versão em 4 dígitos).\n  - Adicionado manifesto Windows UAC explícito (`asInvoker`, sem elevação administrativa, compatibilidade oficial Windows 10/11 e High-DPI `PerMonitorV2`).\n  - Adicionado suporte automático a Assinatura Digital Authenticode (`SHA-256` + Timestamp RFC 3161 via `signtool.exe`) compatível com certificado `.pfx`, Windows Certificate Store / USB Token / Certum Cloud SimplySign e Microsoft Azure Trusted Signing integrado ao `scripts/publish_release.py`.\n  - Criado guia prático em `docs/ASSINATURA_DIGITAL_ANTIVIRUS.md` com links oficiais de submissão de falso positivo (Microsoft Defender, Comodo, Avast, Bitdefender, Kaspersky, VirusTotal) e passo a passo de Code Signing.\n\n### Alterado\n- Versão elevada para `1.30.2`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.2/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.30.2",
+    "sha256": "08492cb6580f38125927c83370dbd4b9e0aeb729072213f515ed3d94340d6956",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.1/KDK_Ads_Manager_Portable.exe",
-        "sha256": "bc10d09fff8bb964d482ef524c258a75e3f8e4e3ac63e7592a87ec4632101563"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.2/KDK_Ads_Manager_Portable.exe",
+        "sha256": "08492cb6580f38125927c83370dbd4b9e0aeb729072213f515ed3d94340d6956",
+        "assinado_digitalmente": false
       }
     }
   },
   "antecipada": {
-    "versao": "1.30.1",
-    "tag": "v1.30.1",
+    "versao": "1.30.2",
+    "tag": "v1.30.2",
     "prerelease": false,
-    "publicado_em": "2026-11-28T18:30:02-03:00",
-    "notas": "### Corrigido\n- **Travamento no terminal preto (`find \"<PID>\"`) durante reinício da auto-atualização no Windows (`backend/updater_routes.py`):**\n  - Substituído o script `.bat` (que abria o Windows Terminal por combinar `DETACHED_PROCESS` + `CREATE_NO_WINDOW` e entrava em loop infinito com `find` + `timeout` sem stdin) por um script PowerShell 100% oculto (`aplicar_update.ps1` com `CREATE_NO_WINDOW` e `-WindowStyle Hidden`).\n  - Adicionado limite de espera (8s) + encerramento limpo de PID/PPID órfãos, 20 tentativas de substituição com rollback automático e reinício imediato da nova versão sem nenhuma janela preta.\n\n### Alterado\n- Versão elevada para `1.30.1`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.1/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.30.1",
-    "sha256": "bc10d09fff8bb964d482ef524c258a75e3f8e4e3ac63e7592a87ec4632101563",
+    "publicado_em": "2026-11-28T18:37:17-03:00",
+    "notas": "### Adicionado\n- **Blindagem de build Windows contra falsos positivos de antivírus (`KDK_Ads_Manager_Portable.spec`, `packaging/windows/KDK_Ads_Manager.manifest`, `scripts/assinar_exe.py`, `docs/ASSINATURA_DIGITAL_ANTIVIRUS.md`):**\n  - Embutido bloco PE `VERSIONINFO` completo sincronizado com `APP_VERSION` (`KDKHost Solucoes`, `KDK Ads Manager`, descrição, copyright e versão em 4 dígitos).\n  - Adicionado manifesto Windows UAC explícito (`asInvoker`, sem elevação administrativa, compatibilidade oficial Windows 10/11 e High-DPI `PerMonitorV2`).\n  - Adicionado suporte automático a Assinatura Digital Authenticode (`SHA-256` + Timestamp RFC 3161 via `signtool.exe`) compatível com certificado `.pfx`, Windows Certificate Store / USB Token / Certum Cloud SimplySign e Microsoft Azure Trusted Signing integrado ao `scripts/publish_release.py`.\n  - Criado guia prático em `docs/ASSINATURA_DIGITAL_ANTIVIRUS.md` com links oficiais de submissão de falso positivo (Microsoft Defender, Comodo, Avast, Bitdefender, Kaspersky, VirusTotal) e passo a passo de Code Signing.\n\n### Alterado\n- Versão elevada para `1.30.2`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.2/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.30.2",
+    "sha256": "08492cb6580f38125927c83370dbd4b9e0aeb729072213f515ed3d94340d6956",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.1/KDK_Ads_Manager_Portable.exe",
-        "sha256": "bc10d09fff8bb964d482ef524c258a75e3f8e4e3ac63e7592a87ec4632101563"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.2/KDK_Ads_Manager_Portable.exe",
+        "sha256": "08492cb6580f38125927c83370dbd4b9e0aeb729072213f515ed3d94340d6956",
+        "assinado_digitalmente": false
       }
     }
   },
   "ultimo_commit": {
-    "sha": "9898d4d",
-    "mensagem": "Corrige travamento no reinicio da atualizacao automatica no Windows (v1.30.1)",
-    "data": "2026-11-28T18:30:02-03:00"
+    "sha": "c1b3b42",
+    "mensagem": "Adiciona blindagem contra falsos positivos de antivirus e suporte a assinatura digital (v1.30.2)",
+    "data": "2026-11-28T18:37:17-03:00"
   }
 }
