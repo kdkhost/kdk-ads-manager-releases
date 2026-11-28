@@ -1,26 +1,28 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.29.4",
-    "tag": "v1.29.4",
+    "versao": "1.29.5",
+    "tag": "v1.29.5",
     "prerelease": false,
-    "publicado_em": "2026-11-28T03:25:00-03:00",
-    "notas": "Contenção total de cards e tabelas, correção do loop em Configurações, tooltips flutuantes e nova logomarca/ícone KDKManegeAds.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.4/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.4"
+    "publicado_em": "2026-11-28T09:59:59-03:00",
+    "notas": "### Adicionado / Alterado\n- **Repositório de código privado + canal público exclusivo para distribuição de atualizações (`kdkhost/kdk-ads-manager-releases`, `scripts/publish_release.py`, `backend/updater_routes.py`):**\n  - Repositório de código-fonte (`gestor-de-trafego-kdkmanegeads`) alterado para **Privado** (`PRIVATE`), protegendo todo o código-fonte.\n  - Criado canal público exclusivo para releases/binários (`kdkhost/kdk-ads-manager-releases`, apenas `updates.json` e `.exe`) para que qualquer máquina de usuário consiga consultar novas versões e baixar o instalador portátil automaticamente sem exigir login/token GitHub e sem depender da cota de 60 req/h da API.\n- Versão elevada para `1.29.5`.\n\n### Corrigido\n- **Detecção real, notificação e execução automática de atualizações (`backend/updater_routes.py`, `frontend/src/App.tsx`, `frontend/src/pages/Configuracoes.tsx`):**\n  - Verificação agora combina manifesto `updates.json` (com cache-buster), redirect web `/releases/latest` (sem atraso de CDN), API GitHub Releases e suporte a token local opcional, retornando `erro_verificacao` explícito quando offline ou bloqueado (em vez de exibir falsamente *“Sistema atualizado na versão mais recente”*).\n  - Com **atualização automática ativada**, versões anteriores detectam a atualização no login, a cada 2 minutos ou ao focar a janela: se **não houver anúncios não salvos**, o sistema baixa o novo `.exe`, substitui e reinicia sozinho automaticamente; se **houver anúncios não salvos**, solicita ao usuário que salve antes e dispara a atualização automática imediatamente assim que o últi",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.5/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.5",
+    "sha256": "d44d53801dd242081dd4937128b117a0e26991da3730103d179c3aee2ac4cf4c"
   },
   "antecipada": {
-    "versao": "1.29.4",
-    "tag": "v1.29.4",
+    "versao": "1.29.5",
+    "tag": "v1.29.5",
     "prerelease": false,
-    "publicado_em": "2026-11-28T03:25:00-03:00",
-    "notas": "Contenção total de cards e tabelas, correção do loop em Configurações, tooltips flutuantes e nova logomarca/ícone KDKManegeAds.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.4/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.4"
+    "publicado_em": "2026-11-28T09:59:59-03:00",
+    "notas": "### Adicionado / Alterado\n- **Repositório de código privado + canal público exclusivo para distribuição de atualizações (`kdkhost/kdk-ads-manager-releases`, `scripts/publish_release.py`, `backend/updater_routes.py`):**\n  - Repositório de código-fonte (`gestor-de-trafego-kdkmanegeads`) alterado para **Privado** (`PRIVATE`), protegendo todo o código-fonte.\n  - Criado canal público exclusivo para releases/binários (`kdkhost/kdk-ads-manager-releases`, apenas `updates.json` e `.exe`) para que qualquer máquina de usuário consiga consultar novas versões e baixar o instalador portátil automaticamente sem exigir login/token GitHub e sem depender da cota de 60 req/h da API.\n- Versão elevada para `1.29.5`.\n\n### Corrigido\n- **Detecção real, notificação e execução automática de atualizações (`backend/updater_routes.py`, `frontend/src/App.tsx`, `frontend/src/pages/Configuracoes.tsx`):**\n  - Verificação agora combina manifesto `updates.json` (com cache-buster), redirect web `/releases/latest` (sem atraso de CDN), API GitHub Releases e suporte a token local opcional, retornando `erro_verificacao` explícito quando offline ou bloqueado (em vez de exibir falsamente *“Sistema atualizado na versão mais recente”*).\n  - Com **atualização automática ativada**, versões anteriores detectam a atualização no login, a cada 2 minutos ou ao focar a janela: se **não houver anúncios não salvos**, o sistema baixa o novo `.exe`, substitui e reinicia sozinho automaticamente; se **houver anúncios não salvos**, solicita ao usuário que salve antes e dispara a atualização automática imediatamente assim que o últi",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.5/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.5",
+    "sha256": "d44d53801dd242081dd4937128b117a0e26991da3730103d179c3aee2ac4cf4c"
   },
   "ultimo_commit": {
-    "sha": "8153bf5",
-    "mensagem": "fix(v1.29.4): eliminar vazamento de containers/botoes e atualizar logo e icone",
-    "data": "2026-11-28T06:23:10Z"
+    "sha": "5efd989",
+    "mensagem": "fix(v1.29.5): tornar repo privado e corrigir auto-atualizacao via canal de releases",
+    "data": "2026-11-28T09:59:59-03:00"
   }
 }
