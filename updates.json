@@ -1,44 +1,44 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.0",
-    "tag": "v1.31.0",
+    "versao": "1.31.1",
+    "tag": "v1.31.1",
     "prerelease": false,
-    "publicado_em": "2026-11-28T19:00:02-03:00",
-    "notas": "### Alterado\n- **Carregamento muito mais rápido das informações do Google Ads (`backend/google_ads_service.py`, `backend/google_routes.py`, `backend/main.py`):**\n  - Consultas GAQL agora rodam **em paralelo**: Dashboard (3 consultas × todas as contas de uma vez), métricas da conta (3 consultas simultâneas), detalhes da campanha no Google Ads Ao Vivo (12 consultas simultâneas) e sincronização de contas/MCCs.\n  - Sessão HTTP persistente com Keep-Alive e pool de conexões (sem novo handshake TLS a cada consulta).\n  - Token OAuth do Google reaproveitado em cache por ~58 minutos (antes era renovado a cada requisição).\n  - Memorização do `login-customer-id` que funcionou para cada conta, evitando a tentativa dupla em toda consulta.\n  - Cache em memória das respostas (60–90s) com invalidação automática após qualquer alteração (POST/PUT/DELETE) e opção `?forcar=true` nos botões \"Atualizar\".\n  - Compressão GZip nas respostas do servidor local.\n- **Abertura instantânea das telas (`frontend/src/lib/dataCache.ts`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`, `backend/models.py`):**\n  - Dashboard, campanhas da conta, detalhes ao vivo e métricas Google Ads em Relatórios exibem na hora os últimos dados salvos e atualizam em segundo plano (stale-while-revalidate), sem tela de carregamento ao abrir o sistema ou trocar de conta.\n  - Sincronização inicial do Supabase movida para segundo plano (`backend/main.py`) para abrir a janela principal imediatamente e cache de memória SQLite ampliado (`PRAGMA cache_size=-8000` e `temp_store=MEMORY`).\n- Versão elevada para `1.31.0`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.0/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.0",
-    "sha256": "e1a48e8cecfce9bc323bffe3162d3ee7e7a33c85d194033ad97aadce6560b4ab",
+    "publicado_em": "2026-11-28T19:05:41-03:00",
+    "notas": "### Corrigido\n- **Erro `HTTP 429 (RESOURCE_EXHAUSTED)` ao clicar em \"Sincronizar contas\" ou abrir múltiplas telas do Google Ads (`backend/google_ads_service.py`):**\n  - `listar_contas_rest` agora consulta primeiro as subcontas direto pela MCC configurada (`customer_client` em 1 única consulta GAQL) e trata `customers:listAccessibleCustomers` como complemento não-fatal caso a cota estrita desse endpoint esteja temporariamente esgotada.\n  - Adicionado controle global de concorrência (`BoundedSemaphore(4)`) e *retry* automático com *backoff* (`Retry-After` / 1,2s–4s) em `HTTP 429` / `503`.\n  - Restringido o *fallback* de `login-customer-id` apenas a erros de permissão (`403`/`PERMISSION_DENIED`), evitando dobrar requisições em casos de cota/429.\n  - Mensagens brutas em JSON do Google (`RESOURCE_EXHAUSTED`) agora são traduzidas para avisos claros em português brasileiro e os caches de resumo/dashboard foram ampliados para `90s`/`120s` para economizar cota.\n\n### Alterado\n- Versão elevada para `1.31.1`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.1/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.1",
+    "sha256": "116df12c11cc8a25319465dc453acfc3ec0460a09be78df2d970691db6198207",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.0/KDK_Ads_Manager_Portable.exe",
-        "sha256": "e1a48e8cecfce9bc323bffe3162d3ee7e7a33c85d194033ad97aadce6560b4ab",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.1/KDK_Ads_Manager_Portable.exe",
+        "sha256": "116df12c11cc8a25319465dc453acfc3ec0460a09be78df2d970691db6198207",
         "assinado_digitalmente": false
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.0",
-    "tag": "v1.31.0",
+    "versao": "1.31.1",
+    "tag": "v1.31.1",
     "prerelease": false,
-    "publicado_em": "2026-11-28T19:00:02-03:00",
-    "notas": "### Alterado\n- **Carregamento muito mais rápido das informações do Google Ads (`backend/google_ads_service.py`, `backend/google_routes.py`, `backend/main.py`):**\n  - Consultas GAQL agora rodam **em paralelo**: Dashboard (3 consultas × todas as contas de uma vez), métricas da conta (3 consultas simultâneas), detalhes da campanha no Google Ads Ao Vivo (12 consultas simultâneas) e sincronização de contas/MCCs.\n  - Sessão HTTP persistente com Keep-Alive e pool de conexões (sem novo handshake TLS a cada consulta).\n  - Token OAuth do Google reaproveitado em cache por ~58 minutos (antes era renovado a cada requisição).\n  - Memorização do `login-customer-id` que funcionou para cada conta, evitando a tentativa dupla em toda consulta.\n  - Cache em memória das respostas (60–90s) com invalidação automática após qualquer alteração (POST/PUT/DELETE) e opção `?forcar=true` nos botões \"Atualizar\".\n  - Compressão GZip nas respostas do servidor local.\n- **Abertura instantânea das telas (`frontend/src/lib/dataCache.ts`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`, `backend/models.py`):**\n  - Dashboard, campanhas da conta, detalhes ao vivo e métricas Google Ads em Relatórios exibem na hora os últimos dados salvos e atualizam em segundo plano (stale-while-revalidate), sem tela de carregamento ao abrir o sistema ou trocar de conta.\n  - Sincronização inicial do Supabase movida para segundo plano (`backend/main.py`) para abrir a janela principal imediatamente e cache de memória SQLite ampliado (`PRAGMA cache_size=-8000` e `temp_store=MEMORY`).\n- Versão elevada para `1.31.0`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.0/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.0",
-    "sha256": "e1a48e8cecfce9bc323bffe3162d3ee7e7a33c85d194033ad97aadce6560b4ab",
+    "publicado_em": "2026-11-28T19:05:41-03:00",
+    "notas": "### Corrigido\n- **Erro `HTTP 429 (RESOURCE_EXHAUSTED)` ao clicar em \"Sincronizar contas\" ou abrir múltiplas telas do Google Ads (`backend/google_ads_service.py`):**\n  - `listar_contas_rest` agora consulta primeiro as subcontas direto pela MCC configurada (`customer_client` em 1 única consulta GAQL) e trata `customers:listAccessibleCustomers` como complemento não-fatal caso a cota estrita desse endpoint esteja temporariamente esgotada.\n  - Adicionado controle global de concorrência (`BoundedSemaphore(4)`) e *retry* automático com *backoff* (`Retry-After` / 1,2s–4s) em `HTTP 429` / `503`.\n  - Restringido o *fallback* de `login-customer-id` apenas a erros de permissão (`403`/`PERMISSION_DENIED`), evitando dobrar requisições em casos de cota/429.\n  - Mensagens brutas em JSON do Google (`RESOURCE_EXHAUSTED`) agora são traduzidas para avisos claros em português brasileiro e os caches de resumo/dashboard foram ampliados para `90s`/`120s` para economizar cota.\n\n### Alterado\n- Versão elevada para `1.31.1`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.1/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.1",
+    "sha256": "116df12c11cc8a25319465dc453acfc3ec0460a09be78df2d970691db6198207",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.0/KDK_Ads_Manager_Portable.exe",
-        "sha256": "e1a48e8cecfce9bc323bffe3162d3ee7e7a33c85d194033ad97aadce6560b4ab",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.1/KDK_Ads_Manager_Portable.exe",
+        "sha256": "116df12c11cc8a25319465dc453acfc3ec0460a09be78df2d970691db6198207",
         "assinado_digitalmente": false
       }
     }
   },
   "ultimo_commit": {
-    "sha": "1b22054",
-    "mensagem": "Acelera carregamento de telas e consultas ao Google Ads (v1.31.0)",
-    "data": "2026-11-28T19:00:02-03:00"
+    "sha": "734ae2f",
+    "mensagem": "Corrige erro HTTP 429 RESOURCE_EXHAUSTED na sincronizacao de contas Google Ads (v1.31.1)",
+    "data": "2026-11-28T19:05:41-03:00"
   }
 }
