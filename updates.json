@@ -1,44 +1,44 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.30.2",
-    "tag": "v1.30.2",
+    "versao": "1.31.0",
+    "tag": "v1.31.0",
     "prerelease": false,
-    "publicado_em": "2026-11-28T18:37:17-03:00",
-    "notas": "### Adicionado\n- **Blindagem de build Windows contra falsos positivos de antivírus (`KDK_Ads_Manager_Portable.spec`, `packaging/windows/KDK_Ads_Manager.manifest`, `scripts/assinar_exe.py`, `docs/ASSINATURA_DIGITAL_ANTIVIRUS.md`):**\n  - Embutido bloco PE `VERSIONINFO` completo sincronizado com `APP_VERSION` (`KDKHost Solucoes`, `KDK Ads Manager`, descrição, copyright e versão em 4 dígitos).\n  - Adicionado manifesto Windows UAC explícito (`asInvoker`, sem elevação administrativa, compatibilidade oficial Windows 10/11 e High-DPI `PerMonitorV2`).\n  - Adicionado suporte automático a Assinatura Digital Authenticode (`SHA-256` + Timestamp RFC 3161 via `signtool.exe`) compatível com certificado `.pfx`, Windows Certificate Store / USB Token / Certum Cloud SimplySign e Microsoft Azure Trusted Signing integrado ao `scripts/publish_release.py`.\n  - Criado guia prático em `docs/ASSINATURA_DIGITAL_ANTIVIRUS.md` com links oficiais de submissão de falso positivo (Microsoft Defender, Comodo, Avast, Bitdefender, Kaspersky, VirusTotal) e passo a passo de Code Signing.\n\n### Alterado\n- Versão elevada para `1.30.2`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.2/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.30.2",
-    "sha256": "08492cb6580f38125927c83370dbd4b9e0aeb729072213f515ed3d94340d6956",
+    "publicado_em": "2026-11-28T19:00:02-03:00",
+    "notas": "### Alterado\n- **Carregamento muito mais rápido das informações do Google Ads (`backend/google_ads_service.py`, `backend/google_routes.py`, `backend/main.py`):**\n  - Consultas GAQL agora rodam **em paralelo**: Dashboard (3 consultas × todas as contas de uma vez), métricas da conta (3 consultas simultâneas), detalhes da campanha no Google Ads Ao Vivo (12 consultas simultâneas) e sincronização de contas/MCCs.\n  - Sessão HTTP persistente com Keep-Alive e pool de conexões (sem novo handshake TLS a cada consulta).\n  - Token OAuth do Google reaproveitado em cache por ~58 minutos (antes era renovado a cada requisição).\n  - Memorização do `login-customer-id` que funcionou para cada conta, evitando a tentativa dupla em toda consulta.\n  - Cache em memória das respostas (60–90s) com invalidação automática após qualquer alteração (POST/PUT/DELETE) e opção `?forcar=true` nos botões \"Atualizar\".\n  - Compressão GZip nas respostas do servidor local.\n- **Abertura instantânea das telas (`frontend/src/lib/dataCache.ts`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`, `backend/models.py`):**\n  - Dashboard, campanhas da conta, detalhes ao vivo e métricas Google Ads em Relatórios exibem na hora os últimos dados salvos e atualizam em segundo plano (stale-while-revalidate), sem tela de carregamento ao abrir o sistema ou trocar de conta.\n  - Sincronização inicial do Supabase movida para segundo plano (`backend/main.py`) para abrir a janela principal imediatamente e cache de memória SQLite ampliado (`PRAGMA cache_size=-8000` e `temp_store=MEMORY`).\n- Versão elevada para `1.31.0`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.0/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.0",
+    "sha256": "e1a48e8cecfce9bc323bffe3162d3ee7e7a33c85d194033ad97aadce6560b4ab",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.2/KDK_Ads_Manager_Portable.exe",
-        "sha256": "08492cb6580f38125927c83370dbd4b9e0aeb729072213f515ed3d94340d6956",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.0/KDK_Ads_Manager_Portable.exe",
+        "sha256": "e1a48e8cecfce9bc323bffe3162d3ee7e7a33c85d194033ad97aadce6560b4ab",
         "assinado_digitalmente": false
       }
     }
   },
   "antecipada": {
-    "versao": "1.30.2",
-    "tag": "v1.30.2",
+    "versao": "1.31.0",
+    "tag": "v1.31.0",
     "prerelease": false,
-    "publicado_em": "2026-11-28T18:37:17-03:00",
-    "notas": "### Adicionado\n- **Blindagem de build Windows contra falsos positivos de antivírus (`KDK_Ads_Manager_Portable.spec`, `packaging/windows/KDK_Ads_Manager.manifest`, `scripts/assinar_exe.py`, `docs/ASSINATURA_DIGITAL_ANTIVIRUS.md`):**\n  - Embutido bloco PE `VERSIONINFO` completo sincronizado com `APP_VERSION` (`KDKHost Solucoes`, `KDK Ads Manager`, descrição, copyright e versão em 4 dígitos).\n  - Adicionado manifesto Windows UAC explícito (`asInvoker`, sem elevação administrativa, compatibilidade oficial Windows 10/11 e High-DPI `PerMonitorV2`).\n  - Adicionado suporte automático a Assinatura Digital Authenticode (`SHA-256` + Timestamp RFC 3161 via `signtool.exe`) compatível com certificado `.pfx`, Windows Certificate Store / USB Token / Certum Cloud SimplySign e Microsoft Azure Trusted Signing integrado ao `scripts/publish_release.py`.\n  - Criado guia prático em `docs/ASSINATURA_DIGITAL_ANTIVIRUS.md` com links oficiais de submissão de falso positivo (Microsoft Defender, Comodo, Avast, Bitdefender, Kaspersky, VirusTotal) e passo a passo de Code Signing.\n\n### Alterado\n- Versão elevada para `1.30.2`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.2/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.30.2",
-    "sha256": "08492cb6580f38125927c83370dbd4b9e0aeb729072213f515ed3d94340d6956",
+    "publicado_em": "2026-11-28T19:00:02-03:00",
+    "notas": "### Alterado\n- **Carregamento muito mais rápido das informações do Google Ads (`backend/google_ads_service.py`, `backend/google_routes.py`, `backend/main.py`):**\n  - Consultas GAQL agora rodam **em paralelo**: Dashboard (3 consultas × todas as contas de uma vez), métricas da conta (3 consultas simultâneas), detalhes da campanha no Google Ads Ao Vivo (12 consultas simultâneas) e sincronização de contas/MCCs.\n  - Sessão HTTP persistente com Keep-Alive e pool de conexões (sem novo handshake TLS a cada consulta).\n  - Token OAuth do Google reaproveitado em cache por ~58 minutos (antes era renovado a cada requisição).\n  - Memorização do `login-customer-id` que funcionou para cada conta, evitando a tentativa dupla em toda consulta.\n  - Cache em memória das respostas (60–90s) com invalidação automática após qualquer alteração (POST/PUT/DELETE) e opção `?forcar=true` nos botões \"Atualizar\".\n  - Compressão GZip nas respostas do servidor local.\n- **Abertura instantânea das telas (`frontend/src/lib/dataCache.ts`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`, `backend/models.py`):**\n  - Dashboard, campanhas da conta, detalhes ao vivo e métricas Google Ads em Relatórios exibem na hora os últimos dados salvos e atualizam em segundo plano (stale-while-revalidate), sem tela de carregamento ao abrir o sistema ou trocar de conta.\n  - Sincronização inicial do Supabase movida para segundo plano (`backend/main.py`) para abrir a janela principal imediatamente e cache de memória SQLite ampliado (`PRAGMA cache_size=-8000` e `temp_store=MEMORY`).\n- Versão elevada para `1.31.0`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.0/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.0",
+    "sha256": "e1a48e8cecfce9bc323bffe3162d3ee7e7a33c85d194033ad97aadce6560b4ab",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.2/KDK_Ads_Manager_Portable.exe",
-        "sha256": "08492cb6580f38125927c83370dbd4b9e0aeb729072213f515ed3d94340d6956",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.0/KDK_Ads_Manager_Portable.exe",
+        "sha256": "e1a48e8cecfce9bc323bffe3162d3ee7e7a33c85d194033ad97aadce6560b4ab",
         "assinado_digitalmente": false
       }
     }
   },
   "ultimo_commit": {
-    "sha": "c1b3b42",
-    "mensagem": "Adiciona blindagem contra falsos positivos de antivirus e suporte a assinatura digital (v1.30.2)",
-    "data": "2026-11-28T18:37:17-03:00"
+    "sha": "1b22054",
+    "mensagem": "Acelera carregamento de telas e consultas ao Google Ads (v1.31.0)",
+    "data": "2026-11-28T19:00:02-03:00"
   }
 }
