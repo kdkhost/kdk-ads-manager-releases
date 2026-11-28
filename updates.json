@@ -1,28 +1,68 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.29.6",
-    "tag": "v1.29.6",
+    "versao": "1.30.0",
+    "tag": "v1.30.0",
     "prerelease": false,
-    "publicado_em": "2026-11-28T10:51:09-03:00",
-    "notas": "### Corrigido\n- **Tela escura permanente ao abrir o aplicativo já logado (`Minified React error #310`):** movidos os hooks `useCallback` (`handleSolicitarAtualizacao` e `handleAtualizacaoSincronizada`) em `frontend/src/App.tsx` para antes dos retornos condicionais `if (verificandoSessao)` e `if (!usuario)`, restaurando a renderização imediata do Dashboard após o auto-login.\n\n### Alterado\n- Versão elevada para `1.29.6`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.6/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.6",
-    "sha256": "9eca55e3e87a4a5f85b82e15a3de98ad4120f246aa4e98a1248882a945a6cec2"
+    "publicado_em": "2026-11-28T18:13:14-03:00",
+    "notas": "### Adicionado\n- **Versão Linux completa e testada (`main_linux.py`, `KDK_Ads_Manager_Linux.spec`, `requirements-linux.txt`, `scripts/build_linux_docker.sh`, `dist-linux/`, `LINUX.md`):**\n  - Executável portátil ELF x86_64 compilado contra `glibc 2.31` (alta compatibilidade com Ubuntu 20.04/22.04/24.04, Debian, Mint, Fedora e Arch), validado em execução real em container Linux (`/api/health`, frontend React e SQLite portátil).\n  - Suporte completo a flags `--lan`, `--host`, `--port` e `--no-browser` (além de `KDK_HOST`, `KDK_PORT`, `KDK_NO_BROWSER` e `KDK_DATA_DIR`), porta livre automática, bundle TLS `certifi`, abertura de navegador apenas quando houver sessão gráfica e encerramento seguro em `SIGINT`/`SIGTERM` com backup automático opcional no Google Drive.\n  - Pacote completo em `dist-linux/` incluindo `KDK_Ads_Manager_Linux`, `KDK_Ads_Manager_Linux.tar.gz`, `start-kdk.sh`, `KDK_Ads_Manager.desktop` e `icon.png`.\n- **Projeto Mobile nativo para Android Studio (`android/`, `ANDROID.md`, `scripts/Dockerfile.android`, `scripts/build_android_docker.sh`):**\n  - Aplicativo Android em **Kotlin + Material 3 + Gradle Kotlin DSL** (`br.com.kdkhost.kdkadsmanager`) com ícones adaptativos oficiais KDK (`mipmap-*`) e tema escuro `#0B1120`.\n  - Tela inicial `ConnectActivity` com histórico de servidores salvos, teste `/api/health`, auto-conexão configurável e **varredura automática na rede Wi-Fi** (`NetworkScanner`, incluindo `10.0.2.2` no Emulador do Android Studio).\n  - `KdkWebActivity` com WebView completa: upload de imagens da galeria (`onShowFileChooser`), download nativo de arquivo",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.30.0",
+    "sha256": "eb50cd0c6a96d74a06ffcbaded11abde1de7baeb5e8ed54cc33b23e32f441096",
+    "plataformas": {
+      "windows": {
+        "asset": "KDK_Ads_Manager_Portable.exe",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Portable.exe",
+        "sha256": "eb50cd0c6a96d74a06ffcbaded11abde1de7baeb5e8ed54cc33b23e32f441096"
+      },
+      "linux": {
+        "asset": "KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Linux",
+        "sha256": "183b012fde66379c2489b188d0a02da1d65e765801653e44c7fed322fff9a12e",
+        "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "c37f3abf3e5d7eedfe41666c9d1c44a209b06dadc5f9ba737319fbf580cfe301"
+      },
+      "android": {
+        "asset": "KDK_Ads_Manager_Android.apk",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Android.apk",
+        "sha256": "5f5f1567bf05db5ae572dce1c241d3787a81ad1f3d37ebc4c4d5cb6016326aa0"
+      }
+    }
   },
   "antecipada": {
-    "versao": "1.29.6",
-    "tag": "v1.29.6",
+    "versao": "1.30.0",
+    "tag": "v1.30.0",
     "prerelease": false,
-    "publicado_em": "2026-11-28T10:51:09-03:00",
-    "notas": "### Corrigido\n- **Tela escura permanente ao abrir o aplicativo já logado (`Minified React error #310`):** movidos os hooks `useCallback` (`handleSolicitarAtualizacao` e `handleAtualizacaoSincronizada`) em `frontend/src/App.tsx` para antes dos retornos condicionais `if (verificandoSessao)` e `if (!usuario)`, restaurando a renderização imediata do Dashboard após o auto-login.\n\n### Alterado\n- Versão elevada para `1.29.6`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.29.6/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.29.6",
-    "sha256": "9eca55e3e87a4a5f85b82e15a3de98ad4120f246aa4e98a1248882a945a6cec2"
+    "publicado_em": "2026-11-28T18:13:14-03:00",
+    "notas": "### Adicionado\n- **Versão Linux completa e testada (`main_linux.py`, `KDK_Ads_Manager_Linux.spec`, `requirements-linux.txt`, `scripts/build_linux_docker.sh`, `dist-linux/`, `LINUX.md`):**\n  - Executável portátil ELF x86_64 compilado contra `glibc 2.31` (alta compatibilidade com Ubuntu 20.04/22.04/24.04, Debian, Mint, Fedora e Arch), validado em execução real em container Linux (`/api/health`, frontend React e SQLite portátil).\n  - Suporte completo a flags `--lan`, `--host`, `--port` e `--no-browser` (além de `KDK_HOST`, `KDK_PORT`, `KDK_NO_BROWSER` e `KDK_DATA_DIR`), porta livre automática, bundle TLS `certifi`, abertura de navegador apenas quando houver sessão gráfica e encerramento seguro em `SIGINT`/`SIGTERM` com backup automático opcional no Google Drive.\n  - Pacote completo em `dist-linux/` incluindo `KDK_Ads_Manager_Linux`, `KDK_Ads_Manager_Linux.tar.gz`, `start-kdk.sh`, `KDK_Ads_Manager.desktop` e `icon.png`.\n- **Projeto Mobile nativo para Android Studio (`android/`, `ANDROID.md`, `scripts/Dockerfile.android`, `scripts/build_android_docker.sh`):**\n  - Aplicativo Android em **Kotlin + Material 3 + Gradle Kotlin DSL** (`br.com.kdkhost.kdkadsmanager`) com ícones adaptativos oficiais KDK (`mipmap-*`) e tema escuro `#0B1120`.\n  - Tela inicial `ConnectActivity` com histórico de servidores salvos, teste `/api/health`, auto-conexão configurável e **varredura automática na rede Wi-Fi** (`NetworkScanner`, incluindo `10.0.2.2` no Emulador do Android Studio).\n  - `KdkWebActivity` com WebView completa: upload de imagens da galeria (`onShowFileChooser`), download nativo de arquivo",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.30.0",
+    "sha256": "eb50cd0c6a96d74a06ffcbaded11abde1de7baeb5e8ed54cc33b23e32f441096",
+    "plataformas": {
+      "windows": {
+        "asset": "KDK_Ads_Manager_Portable.exe",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Portable.exe",
+        "sha256": "eb50cd0c6a96d74a06ffcbaded11abde1de7baeb5e8ed54cc33b23e32f441096"
+      },
+      "linux": {
+        "asset": "KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Linux",
+        "sha256": "183b012fde66379c2489b188d0a02da1d65e765801653e44c7fed322fff9a12e",
+        "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "c37f3abf3e5d7eedfe41666c9d1c44a209b06dadc5f9ba737319fbf580cfe301"
+      },
+      "android": {
+        "asset": "KDK_Ads_Manager_Android.apk",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.30.0/KDK_Ads_Manager_Android.apk",
+        "sha256": "5f5f1567bf05db5ae572dce1c241d3787a81ad1f3d37ebc4c4d5cb6016326aa0"
+      }
+    }
   },
   "ultimo_commit": {
-    "sha": "04e153b",
-    "mensagem": "fix(app): corrigir tela escura ao abrir logado (React error #310 — hooks após return condicional) (v1.29.6)",
-    "data": "2026-11-28T10:51:09-03:00"
+    "sha": "8b2b357",
+    "mensagem": "feat(v1.30.0): adicionar versao Linux completa e projeto mobile Android Studio (+ APK e modo LAN)",
+    "data": "2026-11-28T18:13:14-03:00"
   }
 }
