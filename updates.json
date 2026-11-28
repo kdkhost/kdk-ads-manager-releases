@@ -1,44 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.2",
-    "tag": "v1.31.2",
+    "versao": "1.31.3",
+    "tag": "v1.31.3",
     "prerelease": false,
-    "publicado_em": "2026-11-28T19:10:44-03:00",
-    "notas": "### Corrigido\n- **Tela de falha no OAuth (`127.0.0.1:8765/callback`) quando a API do Google Ads atinge cota `429` (`backend/google_oauth.py`, `frontend/src/pages/Configuracoes.tsx`):**\n  - `_concluir` agora grava imediatamente o `refresh_token_ads` no SQLite assim que o Google autoriza o acesso (garantindo conexão válida tanto para Google Ads quanto para Google Drive).\n  - `_listar_contas` passou a enviar o `login_customer_id` já salvo para consultar a MCC diretamente em 1 chamada GAQL sem depender de `listAccessibleCustomers`.\n  - Se a cota diária/temporária `429 (RESOURCE_EXHAUSTED)` impedir recarregar a lista na hora da conexão, o sistema preserva as contas já salvas e conclui o login Google com sucesso exibindo apenas um aviso informativo.\n\n### Alterado\n- Versão elevada para `1.31.2`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.2/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.2",
-    "sha256": "006b81be4d1391ca4972c886d5263b136d97bb1bca93e3b3825ae204d788eb5d",
+    "publicado_em": "2026-11-28T19:40:41-03:00",
+    "notas": "### Corrigido\n- **Dados completos preservados mesmo quando a cota diária do Google Ads (Explorer/429) esgotar + fim do erro falso `USER_PERMISSION_DENIED` (`backend/google_ads_service.py`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Corrigido `_search_com_fallback_login`: contas avulsas (sem `mcc_pai_id`) agora consultam direto com seu próprio ID na 1ª tentativa (reduzindo 50% do consumo da cota) e nunca mais mascaram `RESOURCE_EXHAUSTED` com `USER_PERMISSION_DENIED`.\n  - Implementado snapshot persistente em disco (`kdk_ads_cache.json` ao lado do `kdk_ads.db`) para Dashboard, Resumo por conta e Detalhes ao vivo, além de *fallback* completo pelas tabelas locais do SQLite (`Campanha`, `Cliente`) caso ainda não haja snapshot em disco.\n  - Adicionado *circuit breaker* inteligente para bloqueio diário (`retryDelay > 10s`), evitando esperas e retentativas repetidas e pausando o auto-refresh de 60s durante o bloqueio.\n  - Frontend agora exibe banner informativo claro sobre a cota diária e nunca sobrescreve métricas/gráficos reais já carregados com zeros de erro de cota.\n\n### Alterado\n- **Versão Linux e App Android Studio alinhados para `v1.31.3` (`android/app/build.gradle.kts`, `KdkWebActivity.kt`, `dist-linux/`, `dist-android/`):**\n  - Todas as melhorias de velocidade, resiliência 429, OAuth, GZip e Blindagem reunidas nos pacotes Windows (`.exe`), Linux (`ELF`/`.tar.gz`) e Android (`.apk` `versionCode 13103`).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.3",
+    "sha256": "01141bd0951cfef2168bba0d743f0f1abdbfae824c6f18e801b7620a5cd13990",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.2/KDK_Ads_Manager_Portable.exe",
-        "sha256": "006b81be4d1391ca4972c886d5263b136d97bb1bca93e3b3825ae204d788eb5d",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Portable.exe",
+        "sha256": "01141bd0951cfef2168bba0d743f0f1abdbfae824c6f18e801b7620a5cd13990",
         "assinado_digitalmente": false
+      },
+      "linux": {
+        "asset": "KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Linux",
+        "sha256": "96660d4a4a2f982bc1f6a1bc44f33bfb18dd37a72c759c1eb266536916d43779",
+        "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "19104c6916c469cc652f18d33f49aadfba80176c38debdb787f20c7278d5a7dc"
+      },
+      "android": {
+        "asset": "KDK_Ads_Manager_Android.apk",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Android.apk",
+        "sha256": "b3b8e61eaf6da9cabe0c398842133a3bebd24e09675a0e47d6eb04f9b02c3c6c"
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.2",
-    "tag": "v1.31.2",
+    "versao": "1.31.3",
+    "tag": "v1.31.3",
     "prerelease": false,
-    "publicado_em": "2026-11-28T19:10:44-03:00",
-    "notas": "### Corrigido\n- **Tela de falha no OAuth (`127.0.0.1:8765/callback`) quando a API do Google Ads atinge cota `429` (`backend/google_oauth.py`, `frontend/src/pages/Configuracoes.tsx`):**\n  - `_concluir` agora grava imediatamente o `refresh_token_ads` no SQLite assim que o Google autoriza o acesso (garantindo conexão válida tanto para Google Ads quanto para Google Drive).\n  - `_listar_contas` passou a enviar o `login_customer_id` já salvo para consultar a MCC diretamente em 1 chamada GAQL sem depender de `listAccessibleCustomers`.\n  - Se a cota diária/temporária `429 (RESOURCE_EXHAUSTED)` impedir recarregar a lista na hora da conexão, o sistema preserva as contas já salvas e conclui o login Google com sucesso exibindo apenas um aviso informativo.\n\n### Alterado\n- Versão elevada para `1.31.2`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.2/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.2",
-    "sha256": "006b81be4d1391ca4972c886d5263b136d97bb1bca93e3b3825ae204d788eb5d",
+    "publicado_em": "2026-11-28T19:40:41-03:00",
+    "notas": "### Corrigido\n- **Dados completos preservados mesmo quando a cota diária do Google Ads (Explorer/429) esgotar + fim do erro falso `USER_PERMISSION_DENIED` (`backend/google_ads_service.py`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Corrigido `_search_com_fallback_login`: contas avulsas (sem `mcc_pai_id`) agora consultam direto com seu próprio ID na 1ª tentativa (reduzindo 50% do consumo da cota) e nunca mais mascaram `RESOURCE_EXHAUSTED` com `USER_PERMISSION_DENIED`.\n  - Implementado snapshot persistente em disco (`kdk_ads_cache.json` ao lado do `kdk_ads.db`) para Dashboard, Resumo por conta e Detalhes ao vivo, além de *fallback* completo pelas tabelas locais do SQLite (`Campanha`, `Cliente`) caso ainda não haja snapshot em disco.\n  - Adicionado *circuit breaker* inteligente para bloqueio diário (`retryDelay > 10s`), evitando esperas e retentativas repetidas e pausando o auto-refresh de 60s durante o bloqueio.\n  - Frontend agora exibe banner informativo claro sobre a cota diária e nunca sobrescreve métricas/gráficos reais já carregados com zeros de erro de cota.\n\n### Alterado\n- **Versão Linux e App Android Studio alinhados para `v1.31.3` (`android/app/build.gradle.kts`, `KdkWebActivity.kt`, `dist-linux/`, `dist-android/`):**\n  - Todas as melhorias de velocidade, resiliência 429, OAuth, GZip e Blindagem reunidas nos pacotes Windows (`.exe`), Linux (`ELF`/`.tar.gz`) e Android (`.apk` `versionCode 13103`).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.3",
+    "sha256": "01141bd0951cfef2168bba0d743f0f1abdbfae824c6f18e801b7620a5cd13990",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.2/KDK_Ads_Manager_Portable.exe",
-        "sha256": "006b81be4d1391ca4972c886d5263b136d97bb1bca93e3b3825ae204d788eb5d",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Portable.exe",
+        "sha256": "01141bd0951cfef2168bba0d743f0f1abdbfae824c6f18e801b7620a5cd13990",
         "assinado_digitalmente": false
+      },
+      "linux": {
+        "asset": "KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Linux",
+        "sha256": "96660d4a4a2f982bc1f6a1bc44f33bfb18dd37a72c759c1eb266536916d43779",
+        "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "19104c6916c469cc652f18d33f49aadfba80176c38debdb787f20c7278d5a7dc"
+      },
+      "android": {
+        "asset": "KDK_Ads_Manager_Android.apk",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Android.apk",
+        "sha256": "b3b8e61eaf6da9cabe0c398842133a3bebd24e09675a0e47d6eb04f9b02c3c6c"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "0d577e1",
-    "mensagem": "Garante conclusao do OAuth Google mesmo durante limite de cota 429 (v1.31.2)",
-    "data": "2026-11-28T19:10:44-03:00"
+    "sha": "b1089ea",
+    "mensagem": "Preserva dados em cache/SQLite durante cota 429 e alinha Linux e Android para v1.31.3",
+    "data": "2026-11-28T19:40:41-03:00"
   }
 }
