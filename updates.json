@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.32.0",
-    "tag": "v1.32.0",
+    "versao": "1.32.1",
+    "tag": "v1.32.1",
     "prerelease": false,
-    "publicado_em": "2026-11-29T14:44:36-03:00",
-    "notas": "### Adicionado\n- **Copiloto IA Competitivo v2 (`backend/copilot_cloud_service.py`, `backend/ia_routes.py`, `backend/routes.py`, `Configuracoes.tsx`, `Publicacao.tsx`, `LocalKdkServer.kt`):**\n  - **Inteligência Competitiva de Nicho e Mesmo Tipo**: busca e extração de estrutura real de sites concorrentes do mesmo nicho (`_analisar_concorrentes_nicho` + `_extrair_resumo_html`) aliada à aprendizagem interna sobre campanhas locais do mesmo tipo e nicho (`_exemplos_anuncios_mesmo_tipo_e_nicho`).\n  - **Diretrizes Globais & por Campanha**: novos endpoints `GET/POST /api/ia/diretrizes` (incluindo suporte offline/mobile em `LocalKdkServer.kt`) e painel dedicado em **Configurações → IA** para definir tom de voz, concorrentes de referência, regras obrigatórias, provas sociais e palavras proibidas.\n  - **Modo \"Aprimorar anúncio atual\" + Força do Anúncio (0–100)**: botão dedicado para lapidar copy existente mantendo identidade e diagnóstico visual em tempo real (`_avaliar_forca_anuncio`) com checklist de melhorias, além de sugestões automáticas de frases de destaque, palavras-chave de alta intenção comercial (com editor em pílulas persistido em `Campanha.palavras_chave`) e roteiro completo de vídeo (gancho 5s, corpo 15s, CTA, título/descrição/tags YouTube).\n- **Estúdio de Mídia Completo — Imagens Animadas (GIF) e Vídeos / YouTube Opcional (`backend/fotos_routes.py`, `backend/image_specs.py`, `frontend/src/lib/videoComposer.ts`, `Publicacao.tsx`, `backend/google_ads_service.py`, `backend/google_routes.py`, `GoogleAdsLive.tsx`):**\n  - **Estúdio de Animação GIF (`POST /api/fotos/gerar-anima",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.0",
-    "sha256": "f2c8a022f30d244958cd5961599d97b0964226e924bdafd445d473015115a7a5",
+    "publicado_em": "2026-11-29T15:06:47-03:00",
+    "notas": "### Adicionado\n- **Catálogo de nichos para o Copiloto IA**: 30+ perfis comerciais prontos (desentupidora, clínica médica, escritório contábil, advocacia, concessionária, e-commerce etc.) organizados em 7 categorias (Casa & Urgência 24h, Saúde & Estética, Jurídico & Finanças, Automotivo, Tecnologia B2B, Imobiliário/Pets/Eventos).\n- **Select dinâmico de nicho** em Configurações → Diretrizes do Copiloto: selecione o nicho da empresa e pré-preencha automaticamente tom de voz, regras de copy, provas sociais, palavras proibidas e concorrentes-modelo.\n- **Botão \"Aplicar Playbook\"**: aplica e salva as diretrizes do nicho selecionado em um clique.\n- **Botão \"Visualizar\"**: pré-preenche os campos sem salvar para revisão manual antes de confirmar.\n- **Campo Nicho híbrido** em Publicação: select do catálogo (opcional) + input de texto editável combinados.\n- **3 endpoints novos** no backend: GET /api/ia/nichos/catalogo, GET /api/ia/nichos/catalogo/{slug}, POST /api/ia/nichos/aplicar/{slug}.\n- Stubs Android para os novos endpoints de nichos no modo autônomo mobile.\n# Changelog\n\nTodas as mudanÃ§as relevantes do **KDK Ads Manager â€” Gestor de TrÃ¡fego KDK** sÃ£o documentadas aqui.\nOs itens estÃ£o organizados do **mais recente para o mais antigo**, em portuguÃªs brasileiro.\n\nFormato adotado: **Adicionado**, **Alterado**, **Corrigido** e **Removido**.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.1",
+    "sha256": "8eaa7414103e556be3fde055bc59e202251c45ae2c830a1ed0e4f34c0da732b3",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Portable.exe",
-        "sha256": "f2c8a022f30d244958cd5961599d97b0964226e924bdafd445d473015115a7a5",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Portable.exe",
+        "sha256": "8eaa7414103e556be3fde055bc59e202251c45ae2c830a1ed0e4f34c0da732b3",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Android.apk",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Android.apk",
         "sha256": "2bfacc4137d9c1d51cc7056b732221fe0f207bdc8bbe6aae9584743406830f8d"
       }
     }
   },
   "antecipada": {
-    "versao": "1.32.0",
-    "tag": "v1.32.0",
+    "versao": "1.32.1",
+    "tag": "v1.32.1",
     "prerelease": false,
-    "publicado_em": "2026-11-29T14:44:36-03:00",
-    "notas": "### Adicionado\n- **Copiloto IA Competitivo v2 (`backend/copilot_cloud_service.py`, `backend/ia_routes.py`, `backend/routes.py`, `Configuracoes.tsx`, `Publicacao.tsx`, `LocalKdkServer.kt`):**\n  - **Inteligência Competitiva de Nicho e Mesmo Tipo**: busca e extração de estrutura real de sites concorrentes do mesmo nicho (`_analisar_concorrentes_nicho` + `_extrair_resumo_html`) aliada à aprendizagem interna sobre campanhas locais do mesmo tipo e nicho (`_exemplos_anuncios_mesmo_tipo_e_nicho`).\n  - **Diretrizes Globais & por Campanha**: novos endpoints `GET/POST /api/ia/diretrizes` (incluindo suporte offline/mobile em `LocalKdkServer.kt`) e painel dedicado em **Configurações → IA** para definir tom de voz, concorrentes de referência, regras obrigatórias, provas sociais e palavras proibidas.\n  - **Modo \"Aprimorar anúncio atual\" + Força do Anúncio (0–100)**: botão dedicado para lapidar copy existente mantendo identidade e diagnóstico visual em tempo real (`_avaliar_forca_anuncio`) com checklist de melhorias, além de sugestões automáticas de frases de destaque, palavras-chave de alta intenção comercial (com editor em pílulas persistido em `Campanha.palavras_chave`) e roteiro completo de vídeo (gancho 5s, corpo 15s, CTA, título/descrição/tags YouTube).\n- **Estúdio de Mídia Completo — Imagens Animadas (GIF) e Vídeos / YouTube Opcional (`backend/fotos_routes.py`, `backend/image_specs.py`, `frontend/src/lib/videoComposer.ts`, `Publicacao.tsx`, `backend/google_ads_service.py`, `backend/google_routes.py`, `GoogleAdsLive.tsx`):**\n  - **Estúdio de Animação GIF (`POST /api/fotos/gerar-anima",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.0",
-    "sha256": "f2c8a022f30d244958cd5961599d97b0964226e924bdafd445d473015115a7a5",
+    "publicado_em": "2026-11-29T15:06:47-03:00",
+    "notas": "### Adicionado\n- **Catálogo de nichos para o Copiloto IA**: 30+ perfis comerciais prontos (desentupidora, clínica médica, escritório contábil, advocacia, concessionária, e-commerce etc.) organizados em 7 categorias (Casa & Urgência 24h, Saúde & Estética, Jurídico & Finanças, Automotivo, Tecnologia B2B, Imobiliário/Pets/Eventos).\n- **Select dinâmico de nicho** em Configurações → Diretrizes do Copiloto: selecione o nicho da empresa e pré-preencha automaticamente tom de voz, regras de copy, provas sociais, palavras proibidas e concorrentes-modelo.\n- **Botão \"Aplicar Playbook\"**: aplica e salva as diretrizes do nicho selecionado em um clique.\n- **Botão \"Visualizar\"**: pré-preenche os campos sem salvar para revisão manual antes de confirmar.\n- **Campo Nicho híbrido** em Publicação: select do catálogo (opcional) + input de texto editável combinados.\n- **3 endpoints novos** no backend: GET /api/ia/nichos/catalogo, GET /api/ia/nichos/catalogo/{slug}, POST /api/ia/nichos/aplicar/{slug}.\n- Stubs Android para os novos endpoints de nichos no modo autônomo mobile.\n# Changelog\n\nTodas as mudanÃ§as relevantes do **KDK Ads Manager â€” Gestor de TrÃ¡fego KDK** sÃ£o documentadas aqui.\nOs itens estÃ£o organizados do **mais recente para o mais antigo**, em portuguÃªs brasileiro.\n\nFormato adotado: **Adicionado**, **Alterado**, **Corrigido** e **Removido**.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.1",
+    "sha256": "8eaa7414103e556be3fde055bc59e202251c45ae2c830a1ed0e4f34c0da732b3",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Portable.exe",
-        "sha256": "f2c8a022f30d244958cd5961599d97b0964226e924bdafd445d473015115a7a5",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Portable.exe",
+        "sha256": "8eaa7414103e556be3fde055bc59e202251c45ae2c830a1ed0e4f34c0da732b3",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Android.apk",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Android.apk",
         "sha256": "2bfacc4137d9c1d51cc7056b732221fe0f207bdc8bbe6aae9584743406830f8d"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "0d54d38",
-    "mensagem": "feat(copiloto): intelig\\u00eancia competitiva de nicho, diretrizes globais, GIFs animados e v\\u00eddeos YouTube (v1.32.0)",
-    "data": "2026-11-29T14:44:36-03:00"
+    "sha": "0440948",
+    "mensagem": "feat(nichos): catálogo de 30+ nichos com playbooks de diretrizes para o Copiloto IA (v1.32.1)",
+    "data": "2026-11-29T15:06:47-03:00"
   }
 }
