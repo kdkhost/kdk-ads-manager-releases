@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.8",
-    "tag": "v1.31.8",
+    "versao": "1.31.9",
+    "tag": "v1.31.9",
     "prerelease": false,
-    "publicado_em": "2026-11-29T11:30:27-03:00",
-    "notas": "### Corrigido\n- **Públicos-alvo em Pesquisa configurados em modo Observação (`bidOnly = true`) ao vincular (`backend/google_ads_service.py`):**\n  - Corrigido `vincular_publico_google()` para garantir automaticamente `targetingSetting.targetRestrictions` com `AUDIENCE -> bidOnly: true` (Observação) quando uma lista de público é vinculada positivamente, evitando que listas de remarketing novas ou pequenas (`sizeForSearch = 0`) restrinjam a campanha em Segmentação e bloqueiem 100% das impressões.\n- **Mapa de IDs de Estados brasileiros no App Android autônomo (`android/.../GoogleAdsMobileEngine.kt`):**\n  - Alinhado `GEO_ID_TO_UF` exatamente com os `geoTargetConstants` oficiais usados pelo backend (`2076` = BR, `20106` = SP, `20102` = RJ, `20094` = MG, `20090` = DF, etc.).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.8",
-    "sha256": "136118c9986de76da1141cb52e38591c226b63d3e21e7935aad5da3b59fc2c8e",
+    "publicado_em": "2026-11-29T11:56:04-03:00",
+    "notas": "### Adicionado\n- **Piloto Automático Anti-Bloqueio (\"Auto-Blindagem de Veiculação\") pré-configurado e automático (`backend/google_ads_service.py`, `backend/google_routes.py`, `backend/updater_routes.py`, `Configuracoes.tsx`, `GoogleAdsLive.tsx`, App Android Autônomo):**\n  - Nova função `auditar_e_corrigir_campanha_google()` (e equivalente nativo Kotlin `GoogleAdsMobileEngine.auditarECorrigirCampanha()`) executada automaticamente ao publicar campanhas, ao ativar o Modo Urgente e em sincronizações do Google Ads Ao Vivo (com cache/throttle de 10 minutos e proteção de cota):\n    - Converte automaticamente públicos-alvo positivos presos em `Segmentação` para `Observação` (`AUDIENCE -> bidOnly=True`).\n    - Consulta `ad_group_criterion.position_estimates.first_page_cpc_micros` em campanhas `MANUAL_CPC` e ajusta automaticamente `cpc_bid_micros` quando abaixo do lance de 1ª página, dentro do teto de segurança configurável (`min(teto_cpc, máx(R$ 2,00, 25% do orçamento diário))`, padrão `R$ 6,00`) e ignorando outliers extremos (exibidos apenas como alerta).\n    - Remove exclusões geográficas e palavras negativas exatas idênticas que contradizem critérios positivos ativos.\n    - Alerta quando estratégias Smart Bidding não têm ações de conversão ativas e oferece promoção automática opcional para `MAXIMIZE_CONVERSION_VALUE` (`tROAS 3.0`) ao atingir `>= 15` conversões em 30 dias.\n  - Novos endpoints `GET/POST /api/sistema/blindagem` e `POST /api/google/campanhas/{customer_id}/{campaign_id}/auto-corrigir` (suportados também no `LocalKdkServer.kt` Android).\n  - Controles visuais completos ",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.9",
+    "sha256": "4b3762de682c2fedb3d2c1a12e29a4513875b7a85c3fe953086d4167f222f588",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Portable.exe",
-        "sha256": "136118c9986de76da1141cb52e38591c226b63d3e21e7935aad5da3b59fc2c8e",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Portable.exe",
+        "sha256": "4b3762de682c2fedb3d2c1a12e29a4513875b7a85c3fe953086d4167f222f588",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Linux",
-        "sha256": "d8cdd93344819c0de88804dd6de5b0c06cea6ecdbb22d9191513dd588e737d41",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Linux",
+        "sha256": "10f6a949372af6bfa841c46db0456bbfaf8cc3f4495438589afe77685946fae5",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "79f311b9e7ad0cdea84574c10703784156ad45556ad0c65061f24f2a58e62dbc"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "0b594b57e7b271f59c31f9ab9a2707185eec9d6f0421ae05a8e2dd4f9c651393"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Android.apk",
-        "sha256": "f7b5bc41634ed6c07537002c5f54e30ac95d3385ffe3bf09f49042262d0a32cf"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Android.apk",
+        "sha256": "207ae23cf51e9291735473eb9378f0798b116a1cff9f5be59fbdcad9848bb388"
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.8",
-    "tag": "v1.31.8",
+    "versao": "1.31.9",
+    "tag": "v1.31.9",
     "prerelease": false,
-    "publicado_em": "2026-11-29T11:30:27-03:00",
-    "notas": "### Corrigido\n- **Públicos-alvo em Pesquisa configurados em modo Observação (`bidOnly = true`) ao vincular (`backend/google_ads_service.py`):**\n  - Corrigido `vincular_publico_google()` para garantir automaticamente `targetingSetting.targetRestrictions` com `AUDIENCE -> bidOnly: true` (Observação) quando uma lista de público é vinculada positivamente, evitando que listas de remarketing novas ou pequenas (`sizeForSearch = 0`) restrinjam a campanha em Segmentação e bloqueiem 100% das impressões.\n- **Mapa de IDs de Estados brasileiros no App Android autônomo (`android/.../GoogleAdsMobileEngine.kt`):**\n  - Alinhado `GEO_ID_TO_UF` exatamente com os `geoTargetConstants` oficiais usados pelo backend (`2076` = BR, `20106` = SP, `20102` = RJ, `20094` = MG, `20090` = DF, etc.).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.8",
-    "sha256": "136118c9986de76da1141cb52e38591c226b63d3e21e7935aad5da3b59fc2c8e",
+    "publicado_em": "2026-11-29T11:56:04-03:00",
+    "notas": "### Adicionado\n- **Piloto Automático Anti-Bloqueio (\"Auto-Blindagem de Veiculação\") pré-configurado e automático (`backend/google_ads_service.py`, `backend/google_routes.py`, `backend/updater_routes.py`, `Configuracoes.tsx`, `GoogleAdsLive.tsx`, App Android Autônomo):**\n  - Nova função `auditar_e_corrigir_campanha_google()` (e equivalente nativo Kotlin `GoogleAdsMobileEngine.auditarECorrigirCampanha()`) executada automaticamente ao publicar campanhas, ao ativar o Modo Urgente e em sincronizações do Google Ads Ao Vivo (com cache/throttle de 10 minutos e proteção de cota):\n    - Converte automaticamente públicos-alvo positivos presos em `Segmentação` para `Observação` (`AUDIENCE -> bidOnly=True`).\n    - Consulta `ad_group_criterion.position_estimates.first_page_cpc_micros` em campanhas `MANUAL_CPC` e ajusta automaticamente `cpc_bid_micros` quando abaixo do lance de 1ª página, dentro do teto de segurança configurável (`min(teto_cpc, máx(R$ 2,00, 25% do orçamento diário))`, padrão `R$ 6,00`) e ignorando outliers extremos (exibidos apenas como alerta).\n    - Remove exclusões geográficas e palavras negativas exatas idênticas que contradizem critérios positivos ativos.\n    - Alerta quando estratégias Smart Bidding não têm ações de conversão ativas e oferece promoção automática opcional para `MAXIMIZE_CONVERSION_VALUE` (`tROAS 3.0`) ao atingir `>= 15` conversões em 30 dias.\n  - Novos endpoints `GET/POST /api/sistema/blindagem` e `POST /api/google/campanhas/{customer_id}/{campaign_id}/auto-corrigir` (suportados também no `LocalKdkServer.kt` Android).\n  - Controles visuais completos ",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.9",
+    "sha256": "4b3762de682c2fedb3d2c1a12e29a4513875b7a85c3fe953086d4167f222f588",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Portable.exe",
-        "sha256": "136118c9986de76da1141cb52e38591c226b63d3e21e7935aad5da3b59fc2c8e",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Portable.exe",
+        "sha256": "4b3762de682c2fedb3d2c1a12e29a4513875b7a85c3fe953086d4167f222f588",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Linux",
-        "sha256": "d8cdd93344819c0de88804dd6de5b0c06cea6ecdbb22d9191513dd588e737d41",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Linux",
+        "sha256": "10f6a949372af6bfa841c46db0456bbfaf8cc3f4495438589afe77685946fae5",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "79f311b9e7ad0cdea84574c10703784156ad45556ad0c65061f24f2a58e62dbc"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "0b594b57e7b271f59c31f9ab9a2707185eec9d6f0421ae05a8e2dd4f9c651393"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Android.apk",
-        "sha256": "f7b5bc41634ed6c07537002c5f54e30ac95d3385ffe3bf09f49042262d0a32cf"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Android.apk",
+        "sha256": "207ae23cf51e9291735473eb9378f0798b116a1cff9f5be59fbdcad9848bb388"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "7c7b67f",
-    "mensagem": "fix(google-ads): força modo Observação ao vincular públicos e corrige IDs geo no Android (v1.31.8)",
-    "data": "2026-11-29T11:30:27-03:00"
+    "sha": "e395ec3",
+    "mensagem": "feat: adiciona piloto automatico anti-bloqueio para veiculacao no Google Ads (v1.31.9)",
+    "data": "2026-11-29T11:56:04-03:00"
   }
 }
