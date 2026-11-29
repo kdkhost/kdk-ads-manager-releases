@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.4",
-    "tag": "v1.31.4",
+    "versao": "1.31.5",
+    "tag": "v1.31.5",
     "prerelease": false,
-    "publicado_em": "2026-11-28T22:47:54-03:00",
-    "notas": "### Adicionado\n- **Instruções passo a passo e links diretos para aumento de limite da API Google Ads (`CotaGoogleBanner.tsx`, `helpContent.ts`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Banner de contingência agora inclui botão `?` com passo a passo completo na gaveta de instruções (`cota_google_ads`) e links diretos oficiais para solicitar **Basic Access** (15.000 ops/dia grátis) no Google Cloud Ads APIs Overview, abrir o Google Ads API Center da MCC, conferir cotas em `googleads.googleapis.com/quotas` e consultar o guia de níveis Explorer/Basic/Standard.\n\n### Corrigido\n- Mensagem de erro de cota em `listar_contas_rest` (\"Sincronizar contas\") agora utiliza `_mensagem_cota_amigavel()` com o tempo exato de reset.\n\n### Alterado\n- Versão alinhada para `1.31.4` em Windows, Linux e App Android (`versionCode 13104`).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.4",
-    "sha256": "eda949961a2215ce0e8ea2887bede688b618382c3e68deffaaf4b6a1f14ed842",
+    "publicado_em": "2026-11-28T23:43:20-03:00",
+    "notas": "### Corrigido\n- **Padronização visual e estrutural do card `App Mobile (Android Studio) & Acesso na Rede Local (Wi-Fi)` em *Configurações → Portabilidade* (`frontend/src/pages/Configuracoes.tsx`, `frontend/src/helpContent.ts`):**\n  - Corrigido o fechamento ausente do card `Portabilidade e backup` e substituído o bloco isolado `.kdk-subpanel` por um `<div className=\"card\">` independente seguindo exatamente o padrão AdminLTE/KDK dos demais cards (`card-header`, `card-icon`, `card-title`, `card-subtitle`, badge de status, botão de recarregar IPs, switch estilizado e rodapé `.kdk-tip`).\n  - Adicionado botão de instruções passo a passo (`?` / tópico `app_mobile_lan`) com orientações de Wi-Fi LAN, Emulador (`10.0.2.2`), Firewall e modo `--lan` no Linux.\n\n### Alterado\n- Versão alinhada para `1.31.5` nos pacotes Windows, Linux e Android (`versionCode 13105`).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.5",
+    "sha256": "2a39317aace4f08b68faf2058833a75a8f45a5cf316e0256c6b4071883dd41f4",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Portable.exe",
-        "sha256": "eda949961a2215ce0e8ea2887bede688b618382c3e68deffaaf4b6a1f14ed842",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Portable.exe",
+        "sha256": "2a39317aace4f08b68faf2058833a75a8f45a5cf316e0256c6b4071883dd41f4",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Linux",
-        "sha256": "b7465b2897c1b936e9b07a19242ee308490bf15e06f7ce070b9db1e03bd2b48e",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Linux",
+        "sha256": "7b593307f7f4f84abe6bec563ab715128240a0de8eb5d84c219ed92399cba9bc",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "60a6d29ad1ab5f1c3b652c835e47b70e8b3b79c5f939acdb0d4dad2fa3f1efcf"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "4c0c9ab1939bdfdf8f1c9115f2007f7b0f449fe07e68efca8dec68e66074e58c"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Android.apk",
-        "sha256": "0e0700577eaf04b049aca9345ee86c6106075d94ed8e8f11e50de9d0121c4e10"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Android.apk",
+        "sha256": "7976fa48ab9c3b63ff8b822d820ed2ba8ef0ee97a996a8eca1ab55a2137da32a"
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.4",
-    "tag": "v1.31.4",
+    "versao": "1.31.5",
+    "tag": "v1.31.5",
     "prerelease": false,
-    "publicado_em": "2026-11-28T22:47:54-03:00",
-    "notas": "### Adicionado\n- **Instruções passo a passo e links diretos para aumento de limite da API Google Ads (`CotaGoogleBanner.tsx`, `helpContent.ts`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Banner de contingência agora inclui botão `?` com passo a passo completo na gaveta de instruções (`cota_google_ads`) e links diretos oficiais para solicitar **Basic Access** (15.000 ops/dia grátis) no Google Cloud Ads APIs Overview, abrir o Google Ads API Center da MCC, conferir cotas em `googleads.googleapis.com/quotas` e consultar o guia de níveis Explorer/Basic/Standard.\n\n### Corrigido\n- Mensagem de erro de cota em `listar_contas_rest` (\"Sincronizar contas\") agora utiliza `_mensagem_cota_amigavel()` com o tempo exato de reset.\n\n### Alterado\n- Versão alinhada para `1.31.4` em Windows, Linux e App Android (`versionCode 13104`).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.4",
-    "sha256": "eda949961a2215ce0e8ea2887bede688b618382c3e68deffaaf4b6a1f14ed842",
+    "publicado_em": "2026-11-28T23:43:20-03:00",
+    "notas": "### Corrigido\n- **Padronização visual e estrutural do card `App Mobile (Android Studio) & Acesso na Rede Local (Wi-Fi)` em *Configurações → Portabilidade* (`frontend/src/pages/Configuracoes.tsx`, `frontend/src/helpContent.ts`):**\n  - Corrigido o fechamento ausente do card `Portabilidade e backup` e substituído o bloco isolado `.kdk-subpanel` por um `<div className=\"card\">` independente seguindo exatamente o padrão AdminLTE/KDK dos demais cards (`card-header`, `card-icon`, `card-title`, `card-subtitle`, badge de status, botão de recarregar IPs, switch estilizado e rodapé `.kdk-tip`).\n  - Adicionado botão de instruções passo a passo (`?` / tópico `app_mobile_lan`) com orientações de Wi-Fi LAN, Emulador (`10.0.2.2`), Firewall e modo `--lan` no Linux.\n\n### Alterado\n- Versão alinhada para `1.31.5` nos pacotes Windows, Linux e Android (`versionCode 13105`).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.5",
+    "sha256": "2a39317aace4f08b68faf2058833a75a8f45a5cf316e0256c6b4071883dd41f4",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Portable.exe",
-        "sha256": "eda949961a2215ce0e8ea2887bede688b618382c3e68deffaaf4b6a1f14ed842",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Portable.exe",
+        "sha256": "2a39317aace4f08b68faf2058833a75a8f45a5cf316e0256c6b4071883dd41f4",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Linux",
-        "sha256": "b7465b2897c1b936e9b07a19242ee308490bf15e06f7ce070b9db1e03bd2b48e",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Linux",
+        "sha256": "7b593307f7f4f84abe6bec563ab715128240a0de8eb5d84c219ed92399cba9bc",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "60a6d29ad1ab5f1c3b652c835e47b70e8b3b79c5f939acdb0d4dad2fa3f1efcf"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "4c0c9ab1939bdfdf8f1c9115f2007f7b0f449fe07e68efca8dec68e66074e58c"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Android.apk",
-        "sha256": "0e0700577eaf04b049aca9345ee86c6106075d94ed8e8f11e50de9d0121c4e10"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Android.apk",
+        "sha256": "7976fa48ab9c3b63ff8b822d820ed2ba8ef0ee97a996a8eca1ab55a2137da32a"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "832662c",
-    "mensagem": "Adiciona instrucoes passo a passo e links diretos para aumento de cota Google Ads (v1.31.4)",
-    "data": "2026-11-28T22:47:54-03:00"
+    "sha": "42d630e",
+    "mensagem": "Padroniza card App Mobile & Rede Local ao layout KDK e adiciona ajuda passo a passo (v1.31.5)",
+    "data": "2026-11-28T23:43:20-03:00"
   }
 }
