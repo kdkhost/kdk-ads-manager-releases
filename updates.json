@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.32.1",
-    "tag": "v1.32.1",
+    "versao": "1.32.2",
+    "tag": "v1.32.2",
     "prerelease": false,
-    "publicado_em": "2026-11-29T15:13:23-03:00",
-    "notas": "### Adicionado\n- **Catálogo de nichos para o Copiloto IA (`backend/nichos_copiloto.py`, `backend/ia_routes.py`, `Configuracoes.tsx`, `Publicacao.tsx`, `LocalKdkServer.kt`):**\n  - 30+ perfis comerciais prontos organizados em 7 categorias (Casa & Urgência 24h, Saúde & Estética, Jurídico & Finanças, Automotivo, Tecnologia B2B, Imobiliário/Pets/Eventos).\n  - Select dinâmico de nicho em **Configurações → Diretrizes do Copiloto** com botões **Aplicar Playbook** (salva em 1 clique) e **Visualizar** (pré-preenche sem salvar).\n  - Campo **Nicho do cliente** híbrido em **Publicação** (select opcional do catálogo + input de texto editável).\n  - Endpoints `GET /api/ia/nichos/catalogo`, `GET /api/ia/nichos/catalogo/{slug}` e `POST /api/ia/nichos/aplicar/{slug}` (com stubs correspondentes no servidor mobile Android).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.1",
-    "sha256": "dbcc465240803d6846f86c3f1f2b0efe67d7b09f33b06fda58e69a1488879b64",
+    "publicado_em": "2026-11-29T15:21:12-03:00",
+    "notas": "### Adicionado\n- **Catálogo de Nichos Editável & Integração Automática no Copiloto IA (`backend/nichos_copiloto.py`, `backend/copilot_cloud_service.py`, `backend/ia_routes.py`, `Configuracoes.tsx`, `LocalKdkServer.kt`):**\n  - Edição individual persistente para todos os 33 nichos do catálogo + criação de novos nichos customizados (modal SweetAlert2) e restauração do playbook original.\n  - Detecção automática do playbook por nicho (`resolver_playbook_nicho`) diretamente na geração de anúncios (`_montar_prompt` e `_analisar_concorrentes_nicho`), aplicando regras setoriais, provas sociais, termos proibidos e concorrentes-modelo automaticamente conforme o nicho da campanha.\n  - Novos endpoints: `POST /api/ia/nichos/salvar/{slug}`, `POST /api/ia/nichos/criar` e `POST /api/ia/nichos/restaurar/{slug}`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.2",
+    "sha256": "a0321ac6180ebb86704c58d00e32a7a360db483f0e8d858184a02a4d633950ce",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Portable.exe",
-        "sha256": "dbcc465240803d6846f86c3f1f2b0efe67d7b09f33b06fda58e69a1488879b64",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Portable.exe",
+        "sha256": "a0321ac6180ebb86704c58d00e32a7a360db483f0e8d858184a02a4d633950ce",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Android.apk",
-        "sha256": "a716843294e3e1adf8d9642cd6d14d9a1ae2f19495a8b90aad4e4f354c4252dd"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Android.apk",
+        "sha256": "30286f4f7481ab5999c637dea13ad3b9534a24ac9d440f09b7f50db5a29a0858"
       }
     }
   },
   "antecipada": {
-    "versao": "1.32.1",
-    "tag": "v1.32.1",
+    "versao": "1.32.2",
+    "tag": "v1.32.2",
     "prerelease": false,
-    "publicado_em": "2026-11-29T15:13:23-03:00",
-    "notas": "### Adicionado\n- **Catálogo de nichos para o Copiloto IA (`backend/nichos_copiloto.py`, `backend/ia_routes.py`, `Configuracoes.tsx`, `Publicacao.tsx`, `LocalKdkServer.kt`):**\n  - 30+ perfis comerciais prontos organizados em 7 categorias (Casa & Urgência 24h, Saúde & Estética, Jurídico & Finanças, Automotivo, Tecnologia B2B, Imobiliário/Pets/Eventos).\n  - Select dinâmico de nicho em **Configurações → Diretrizes do Copiloto** com botões **Aplicar Playbook** (salva em 1 clique) e **Visualizar** (pré-preenche sem salvar).\n  - Campo **Nicho do cliente** híbrido em **Publicação** (select opcional do catálogo + input de texto editável).\n  - Endpoints `GET /api/ia/nichos/catalogo`, `GET /api/ia/nichos/catalogo/{slug}` e `POST /api/ia/nichos/aplicar/{slug}` (com stubs correspondentes no servidor mobile Android).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.1",
-    "sha256": "dbcc465240803d6846f86c3f1f2b0efe67d7b09f33b06fda58e69a1488879b64",
+    "publicado_em": "2026-11-29T15:21:12-03:00",
+    "notas": "### Adicionado\n- **Catálogo de Nichos Editável & Integração Automática no Copiloto IA (`backend/nichos_copiloto.py`, `backend/copilot_cloud_service.py`, `backend/ia_routes.py`, `Configuracoes.tsx`, `LocalKdkServer.kt`):**\n  - Edição individual persistente para todos os 33 nichos do catálogo + criação de novos nichos customizados (modal SweetAlert2) e restauração do playbook original.\n  - Detecção automática do playbook por nicho (`resolver_playbook_nicho`) diretamente na geração de anúncios (`_montar_prompt` e `_analisar_concorrentes_nicho`), aplicando regras setoriais, provas sociais, termos proibidos e concorrentes-modelo automaticamente conforme o nicho da campanha.\n  - Novos endpoints: `POST /api/ia/nichos/salvar/{slug}`, `POST /api/ia/nichos/criar` e `POST /api/ia/nichos/restaurar/{slug}`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.2",
+    "sha256": "a0321ac6180ebb86704c58d00e32a7a360db483f0e8d858184a02a4d633950ce",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Portable.exe",
-        "sha256": "dbcc465240803d6846f86c3f1f2b0efe67d7b09f33b06fda58e69a1488879b64",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Portable.exe",
+        "sha256": "a0321ac6180ebb86704c58d00e32a7a360db483f0e8d858184a02a4d633950ce",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.1/KDK_Ads_Manager_Android.apk",
-        "sha256": "a716843294e3e1adf8d9642cd6d14d9a1ae2f19495a8b90aad4e4f354c4252dd"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.2/KDK_Ads_Manager_Android.apk",
+        "sha256": "30286f4f7481ab5999c637dea13ad3b9534a24ac9d440f09b7f50db5a29a0858"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "2e5f0eb",
-    "mensagem": "fix(encoding): remover UTF-8 BOM e corrigir codificação do changelog e versão (v1.32.1)",
-    "data": "2026-11-29T15:13:23-03:00"
+    "sha": "eda42f6",
+    "mensagem": "feat(copiloto): catálogo de nichos editável por segmento e integração automática na geração (v1.32.2)",
+    "data": "2026-11-29T15:21:12-03:00"
   }
 }
