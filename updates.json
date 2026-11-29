@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.3",
-    "tag": "v1.31.3",
+    "versao": "1.31.4",
+    "tag": "v1.31.4",
     "prerelease": false,
-    "publicado_em": "2026-11-28T19:40:41-03:00",
-    "notas": "### Corrigido\n- **Dados completos preservados mesmo quando a cota diária do Google Ads (Explorer/429) esgotar + fim do erro falso `USER_PERMISSION_DENIED` (`backend/google_ads_service.py`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Corrigido `_search_com_fallback_login`: contas avulsas (sem `mcc_pai_id`) agora consultam direto com seu próprio ID na 1ª tentativa (reduzindo 50% do consumo da cota) e nunca mais mascaram `RESOURCE_EXHAUSTED` com `USER_PERMISSION_DENIED`.\n  - Implementado snapshot persistente em disco (`kdk_ads_cache.json` ao lado do `kdk_ads.db`) para Dashboard, Resumo por conta e Detalhes ao vivo, além de *fallback* completo pelas tabelas locais do SQLite (`Campanha`, `Cliente`) caso ainda não haja snapshot em disco.\n  - Adicionado *circuit breaker* inteligente para bloqueio diário (`retryDelay > 10s`), evitando esperas e retentativas repetidas e pausando o auto-refresh de 60s durante o bloqueio.\n  - Frontend agora exibe banner informativo claro sobre a cota diária e nunca sobrescreve métricas/gráficos reais já carregados com zeros de erro de cota.\n\n### Alterado\n- **Versão Linux e App Android Studio alinhados para `v1.31.3` (`android/app/build.gradle.kts`, `KdkWebActivity.kt`, `dist-linux/`, `dist-android/`):**\n  - Todas as melhorias de velocidade, resiliência 429, OAuth, GZip e Blindagem reunidas nos pacotes Windows (`.exe`), Linux (`ELF`/`.tar.gz`) e Android (`.apk` `versionCode 13103`).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.3",
-    "sha256": "01141bd0951cfef2168bba0d743f0f1abdbfae824c6f18e801b7620a5cd13990",
+    "publicado_em": "2026-11-28T22:47:54-03:00",
+    "notas": "### Adicionado\n- **Instruções passo a passo e links diretos para aumento de limite da API Google Ads (`CotaGoogleBanner.tsx`, `helpContent.ts`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Banner de contingência agora inclui botão `?` com passo a passo completo na gaveta de instruções (`cota_google_ads`) e links diretos oficiais para solicitar **Basic Access** (15.000 ops/dia grátis) no Google Cloud Ads APIs Overview, abrir o Google Ads API Center da MCC, conferir cotas em `googleads.googleapis.com/quotas` e consultar o guia de níveis Explorer/Basic/Standard.\n\n### Corrigido\n- Mensagem de erro de cota em `listar_contas_rest` (\"Sincronizar contas\") agora utiliza `_mensagem_cota_amigavel()` com o tempo exato de reset.\n\n### Alterado\n- Versão alinhada para `1.31.4` em Windows, Linux e App Android (`versionCode 13104`).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.4",
+    "sha256": "eda949961a2215ce0e8ea2887bede688b618382c3e68deffaaf4b6a1f14ed842",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Portable.exe",
-        "sha256": "01141bd0951cfef2168bba0d743f0f1abdbfae824c6f18e801b7620a5cd13990",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Portable.exe",
+        "sha256": "eda949961a2215ce0e8ea2887bede688b618382c3e68deffaaf4b6a1f14ed842",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Linux",
-        "sha256": "96660d4a4a2f982bc1f6a1bc44f33bfb18dd37a72c759c1eb266536916d43779",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Linux",
+        "sha256": "b7465b2897c1b936e9b07a19242ee308490bf15e06f7ce070b9db1e03bd2b48e",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "19104c6916c469cc652f18d33f49aadfba80176c38debdb787f20c7278d5a7dc"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "60a6d29ad1ab5f1c3b652c835e47b70e8b3b79c5f939acdb0d4dad2fa3f1efcf"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Android.apk",
-        "sha256": "b3b8e61eaf6da9cabe0c398842133a3bebd24e09675a0e47d6eb04f9b02c3c6c"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Android.apk",
+        "sha256": "0e0700577eaf04b049aca9345ee86c6106075d94ed8e8f11e50de9d0121c4e10"
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.3",
-    "tag": "v1.31.3",
+    "versao": "1.31.4",
+    "tag": "v1.31.4",
     "prerelease": false,
-    "publicado_em": "2026-11-28T19:40:41-03:00",
-    "notas": "### Corrigido\n- **Dados completos preservados mesmo quando a cota diária do Google Ads (Explorer/429) esgotar + fim do erro falso `USER_PERMISSION_DENIED` (`backend/google_ads_service.py`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Corrigido `_search_com_fallback_login`: contas avulsas (sem `mcc_pai_id`) agora consultam direto com seu próprio ID na 1ª tentativa (reduzindo 50% do consumo da cota) e nunca mais mascaram `RESOURCE_EXHAUSTED` com `USER_PERMISSION_DENIED`.\n  - Implementado snapshot persistente em disco (`kdk_ads_cache.json` ao lado do `kdk_ads.db`) para Dashboard, Resumo por conta e Detalhes ao vivo, além de *fallback* completo pelas tabelas locais do SQLite (`Campanha`, `Cliente`) caso ainda não haja snapshot em disco.\n  - Adicionado *circuit breaker* inteligente para bloqueio diário (`retryDelay > 10s`), evitando esperas e retentativas repetidas e pausando o auto-refresh de 60s durante o bloqueio.\n  - Frontend agora exibe banner informativo claro sobre a cota diária e nunca sobrescreve métricas/gráficos reais já carregados com zeros de erro de cota.\n\n### Alterado\n- **Versão Linux e App Android Studio alinhados para `v1.31.3` (`android/app/build.gradle.kts`, `KdkWebActivity.kt`, `dist-linux/`, `dist-android/`):**\n  - Todas as melhorias de velocidade, resiliência 429, OAuth, GZip e Blindagem reunidas nos pacotes Windows (`.exe`), Linux (`ELF`/`.tar.gz`) e Android (`.apk` `versionCode 13103`).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.3",
-    "sha256": "01141bd0951cfef2168bba0d743f0f1abdbfae824c6f18e801b7620a5cd13990",
+    "publicado_em": "2026-11-28T22:47:54-03:00",
+    "notas": "### Adicionado\n- **Instruções passo a passo e links diretos para aumento de limite da API Google Ads (`CotaGoogleBanner.tsx`, `helpContent.ts`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Banner de contingência agora inclui botão `?` com passo a passo completo na gaveta de instruções (`cota_google_ads`) e links diretos oficiais para solicitar **Basic Access** (15.000 ops/dia grátis) no Google Cloud Ads APIs Overview, abrir o Google Ads API Center da MCC, conferir cotas em `googleads.googleapis.com/quotas` e consultar o guia de níveis Explorer/Basic/Standard.\n\n### Corrigido\n- Mensagem de erro de cota em `listar_contas_rest` (\"Sincronizar contas\") agora utiliza `_mensagem_cota_amigavel()` com o tempo exato de reset.\n\n### Alterado\n- Versão alinhada para `1.31.4` em Windows, Linux e App Android (`versionCode 13104`).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.4",
+    "sha256": "eda949961a2215ce0e8ea2887bede688b618382c3e68deffaaf4b6a1f14ed842",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Portable.exe",
-        "sha256": "01141bd0951cfef2168bba0d743f0f1abdbfae824c6f18e801b7620a5cd13990",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Portable.exe",
+        "sha256": "eda949961a2215ce0e8ea2887bede688b618382c3e68deffaaf4b6a1f14ed842",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Linux",
-        "sha256": "96660d4a4a2f982bc1f6a1bc44f33bfb18dd37a72c759c1eb266536916d43779",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Linux",
+        "sha256": "b7465b2897c1b936e9b07a19242ee308490bf15e06f7ce070b9db1e03bd2b48e",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "19104c6916c469cc652f18d33f49aadfba80176c38debdb787f20c7278d5a7dc"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "60a6d29ad1ab5f1c3b652c835e47b70e8b3b79c5f939acdb0d4dad2fa3f1efcf"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.3/KDK_Ads_Manager_Android.apk",
-        "sha256": "b3b8e61eaf6da9cabe0c398842133a3bebd24e09675a0e47d6eb04f9b02c3c6c"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.4/KDK_Ads_Manager_Android.apk",
+        "sha256": "0e0700577eaf04b049aca9345ee86c6106075d94ed8e8f11e50de9d0121c4e10"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "b1089ea",
-    "mensagem": "Preserva dados em cache/SQLite durante cota 429 e alinha Linux e Android para v1.31.3",
-    "data": "2026-11-28T19:40:41-03:00"
+    "sha": "832662c",
+    "mensagem": "Adiciona instrucoes passo a passo e links diretos para aumento de cota Google Ads (v1.31.4)",
+    "data": "2026-11-28T22:47:54-03:00"
   }
 }
