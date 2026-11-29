@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.5",
-    "tag": "v1.31.5",
+    "versao": "1.31.6",
+    "tag": "v1.31.6",
     "prerelease": false,
-    "publicado_em": "2026-11-28T23:43:20-03:00",
-    "notas": "### Corrigido\n- **Padronização visual e estrutural do card `App Mobile (Android Studio) & Acesso na Rede Local (Wi-Fi)` em *Configurações → Portabilidade* (`frontend/src/pages/Configuracoes.tsx`, `frontend/src/helpContent.ts`):**\n  - Corrigido o fechamento ausente do card `Portabilidade e backup` e substituído o bloco isolado `.kdk-subpanel` por um `<div className=\"card\">` independente seguindo exatamente o padrão AdminLTE/KDK dos demais cards (`card-header`, `card-icon`, `card-title`, `card-subtitle`, badge de status, botão de recarregar IPs, switch estilizado e rodapé `.kdk-tip`).\n  - Adicionado botão de instruções passo a passo (`?` / tópico `app_mobile_lan`) com orientações de Wi-Fi LAN, Emulador (`10.0.2.2`), Firewall e modo `--lan` no Linux.\n\n### Alterado\n- Versão alinhada para `1.31.5` nos pacotes Windows, Linux e Android (`versionCode 13105`).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.5",
-    "sha256": "2a39317aace4f08b68faf2058833a75a8f45a5cf316e0256c6b4071883dd41f4",
+    "publicado_em": "2026-11-29T01:27:13-03:00",
+    "notas": "### Adicionado\n- **Modo Autônomo no App Android (Direto no Celular · Sem PC Ligado) em `android/`:**\n  - Implementado servidor HTTP local embarcado (`LocalKdkServer.kt`), banco SQLite portátil no aparelho (`MobileDatabase.kt`) e motor nativo Google Ads API v26 REST + OAuth + Supabase (`GoogleAdsMobileEngine.kt`), com o build React (`frontend/dist`) embutido em `android/app/src/main/assets/frontend/`.\n  - Nova tela inicial (`ConnectActivity.kt` / `activity_connect.xml`) permitindo escolher livremente entre **\"Abrir Direto no Celular (Sem PC)\"** (para extrair dados e gerenciar campanhas na rua via 4G/5G sem computador ligado) e a conexão opcional ao **PC / Servidor Linux / VPS**.\n  - Adicionados botões diretos na tela inicial do celular para **Importar Backup (`.json`)** (`kdk_config_backup.json` exportado do PC) e **Buscar do Supabase**, trazendo todas as credenciais, tokens OAuth e contas Google Ads para o telefone em um toque.\n  - Adicionada limpeza segura de portas/sockets no fechamento (`onDestroy` / troca de modo em `KdkWebActivity.kt`) e suporte a auto-conexão lembrando o último modo utilizado (`ServerPrefs.kt`).\n\n### Alterado\n- Versão atualizada para `1.31.6` nos pacotes Windows, Linux e App Android (`versionCode 13106`), com atualização do `README.md` e `ANDROID.md`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.6",
+    "sha256": "baa9cbd01b90c2ecd4964a7ec2861d7f78027db6d38a4c9ac6ae796b3f44b7dc",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Portable.exe",
-        "sha256": "2a39317aace4f08b68faf2058833a75a8f45a5cf316e0256c6b4071883dd41f4",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Portable.exe",
+        "sha256": "baa9cbd01b90c2ecd4964a7ec2861d7f78027db6d38a4c9ac6ae796b3f44b7dc",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Linux",
-        "sha256": "7b593307f7f4f84abe6bec563ab715128240a0de8eb5d84c219ed92399cba9bc",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Linux",
+        "sha256": "901e087612b105849834b30302f5d34d09f1480534a8b79fc5bf927a1c550bec",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "4c0c9ab1939bdfdf8f1c9115f2007f7b0f449fe07e68efca8dec68e66074e58c"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "e1edba8b7b49f5b95ed022eed90d419fa660847b5cd493470812eacd4268aeb7"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Android.apk",
-        "sha256": "7976fa48ab9c3b63ff8b822d820ed2ba8ef0ee97a996a8eca1ab55a2137da32a"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Android.apk",
+        "sha256": "b002b659ccecde286779f6f863cd23f7d56d527579183b2adc0fb0510ad2f7ed"
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.5",
-    "tag": "v1.31.5",
+    "versao": "1.31.6",
+    "tag": "v1.31.6",
     "prerelease": false,
-    "publicado_em": "2026-11-28T23:43:20-03:00",
-    "notas": "### Corrigido\n- **Padronização visual e estrutural do card `App Mobile (Android Studio) & Acesso na Rede Local (Wi-Fi)` em *Configurações → Portabilidade* (`frontend/src/pages/Configuracoes.tsx`, `frontend/src/helpContent.ts`):**\n  - Corrigido o fechamento ausente do card `Portabilidade e backup` e substituído o bloco isolado `.kdk-subpanel` por um `<div className=\"card\">` independente seguindo exatamente o padrão AdminLTE/KDK dos demais cards (`card-header`, `card-icon`, `card-title`, `card-subtitle`, badge de status, botão de recarregar IPs, switch estilizado e rodapé `.kdk-tip`).\n  - Adicionado botão de instruções passo a passo (`?` / tópico `app_mobile_lan`) com orientações de Wi-Fi LAN, Emulador (`10.0.2.2`), Firewall e modo `--lan` no Linux.\n\n### Alterado\n- Versão alinhada para `1.31.5` nos pacotes Windows, Linux e Android (`versionCode 13105`).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.5",
-    "sha256": "2a39317aace4f08b68faf2058833a75a8f45a5cf316e0256c6b4071883dd41f4",
+    "publicado_em": "2026-11-29T01:27:13-03:00",
+    "notas": "### Adicionado\n- **Modo Autônomo no App Android (Direto no Celular · Sem PC Ligado) em `android/`:**\n  - Implementado servidor HTTP local embarcado (`LocalKdkServer.kt`), banco SQLite portátil no aparelho (`MobileDatabase.kt`) e motor nativo Google Ads API v26 REST + OAuth + Supabase (`GoogleAdsMobileEngine.kt`), com o build React (`frontend/dist`) embutido em `android/app/src/main/assets/frontend/`.\n  - Nova tela inicial (`ConnectActivity.kt` / `activity_connect.xml`) permitindo escolher livremente entre **\"Abrir Direto no Celular (Sem PC)\"** (para extrair dados e gerenciar campanhas na rua via 4G/5G sem computador ligado) e a conexão opcional ao **PC / Servidor Linux / VPS**.\n  - Adicionados botões diretos na tela inicial do celular para **Importar Backup (`.json`)** (`kdk_config_backup.json` exportado do PC) e **Buscar do Supabase**, trazendo todas as credenciais, tokens OAuth e contas Google Ads para o telefone em um toque.\n  - Adicionada limpeza segura de portas/sockets no fechamento (`onDestroy` / troca de modo em `KdkWebActivity.kt`) e suporte a auto-conexão lembrando o último modo utilizado (`ServerPrefs.kt`).\n\n### Alterado\n- Versão atualizada para `1.31.6` nos pacotes Windows, Linux e App Android (`versionCode 13106`), com atualização do `README.md` e `ANDROID.md`.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.6",
+    "sha256": "baa9cbd01b90c2ecd4964a7ec2861d7f78027db6d38a4c9ac6ae796b3f44b7dc",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Portable.exe",
-        "sha256": "2a39317aace4f08b68faf2058833a75a8f45a5cf316e0256c6b4071883dd41f4",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Portable.exe",
+        "sha256": "baa9cbd01b90c2ecd4964a7ec2861d7f78027db6d38a4c9ac6ae796b3f44b7dc",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Linux",
-        "sha256": "7b593307f7f4f84abe6bec563ab715128240a0de8eb5d84c219ed92399cba9bc",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Linux",
+        "sha256": "901e087612b105849834b30302f5d34d09f1480534a8b79fc5bf927a1c550bec",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "4c0c9ab1939bdfdf8f1c9115f2007f7b0f449fe07e68efca8dec68e66074e58c"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "e1edba8b7b49f5b95ed022eed90d419fa660847b5cd493470812eacd4268aeb7"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.5/KDK_Ads_Manager_Android.apk",
-        "sha256": "7976fa48ab9c3b63ff8b822d820ed2ba8ef0ee97a996a8eca1ab55a2137da32a"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Android.apk",
+        "sha256": "b002b659ccecde286779f6f863cd23f7d56d527579183b2adc0fb0510ad2f7ed"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "42d630e",
-    "mensagem": "Padroniza card App Mobile & Rede Local ao layout KDK e adiciona ajuda passo a passo (v1.31.5)",
-    "data": "2026-11-28T23:43:20-03:00"
+    "sha": "57975a5",
+    "mensagem": "feat(android): adiciona modo autônomo no celular sem depender de PC ligado (v1.31.6)",
+    "data": "2026-11-29T01:27:13-03:00"
   }
 }
