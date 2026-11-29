@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.6",
-    "tag": "v1.31.6",
+    "versao": "1.31.7",
+    "tag": "v1.31.7",
     "prerelease": false,
-    "publicado_em": "2026-11-29T01:27:13-03:00",
-    "notas": "### Adicionado\n- **Modo Autônomo no App Android (Direto no Celular · Sem PC Ligado) em `android/`:**\n  - Implementado servidor HTTP local embarcado (`LocalKdkServer.kt`), banco SQLite portátil no aparelho (`MobileDatabase.kt`) e motor nativo Google Ads API v26 REST + OAuth + Supabase (`GoogleAdsMobileEngine.kt`), com o build React (`frontend/dist`) embutido em `android/app/src/main/assets/frontend/`.\n  - Nova tela inicial (`ConnectActivity.kt` / `activity_connect.xml`) permitindo escolher livremente entre **\"Abrir Direto no Celular (Sem PC)\"** (para extrair dados e gerenciar campanhas na rua via 4G/5G sem computador ligado) e a conexão opcional ao **PC / Servidor Linux / VPS**.\n  - Adicionados botões diretos na tela inicial do celular para **Importar Backup (`.json`)** (`kdk_config_backup.json` exportado do PC) e **Buscar do Supabase**, trazendo todas as credenciais, tokens OAuth e contas Google Ads para o telefone em um toque.\n  - Adicionada limpeza segura de portas/sockets no fechamento (`onDestroy` / troca de modo em `KdkWebActivity.kt`) e suporte a auto-conexão lembrando o último modo utilizado (`ServerPrefs.kt`).\n\n### Alterado\n- Versão atualizada para `1.31.6` nos pacotes Windows, Linux e App Android (`versionCode 13106`), com atualização do `README.md` e `ANDROID.md`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.6",
-    "sha256": "baa9cbd01b90c2ecd4964a7ec2861d7f78027db6d38a4c9ac6ae796b3f44b7dc",
+    "publicado_em": "2026-11-29T01:38:11-03:00",
+    "notas": "### Adicionado\n- **Filtro de campanhas já removidas oculto por padrão com botão Exibir/Ocultar (`GoogleAdsLive.tsx`, `Campanhas.tsx`, `useDataTable.ts`, `backend/routes.py`, `LocalKdkServer.kt`):**\n  - Na tela **Google Ads Ao Vivo**, campanhas com status `REMOVED` no Google Ads agora vêm ocultadas por padrão (`mostrarRemovidas = false`), selecionando automaticamente a primeira campanha ativa/pausada da conta, com botão **`Exibir removidas (N)` / `Ocultar removidas (N)`** logo acima do seletor.\n  - Na tela **Campanhas** (`/api/campanhas/data`, tanto no backend Python quanto no servidor embarcado Android `LocalKdkServer.kt`), campanhas removidas também ficam ocultas por padrão (`incluir_removidas=0`) com botão **`Exibir removidas` / `Ocultar removidas`** no cabeçalho e badge traduzido (`Removida`).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.7",
+    "sha256": "184e2e39659938c4349e33cf6fdd7c55926a0cef2ec539b9d677583a6a9ec241",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Portable.exe",
-        "sha256": "baa9cbd01b90c2ecd4964a7ec2861d7f78027db6d38a4c9ac6ae796b3f44b7dc",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Portable.exe",
+        "sha256": "184e2e39659938c4349e33cf6fdd7c55926a0cef2ec539b9d677583a6a9ec241",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Linux",
-        "sha256": "901e087612b105849834b30302f5d34d09f1480534a8b79fc5bf927a1c550bec",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Linux",
+        "sha256": "dcc3958c2d9887304dfe61f0b001eb1e0d00b980fd06888790129510e11720ad",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "e1edba8b7b49f5b95ed022eed90d419fa660847b5cd493470812eacd4268aeb7"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "7db0ad1b77402db358c89d0720b9a7a7b162cd4b00a6352ec93939ed54ad57dd"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Android.apk",
-        "sha256": "b002b659ccecde286779f6f863cd23f7d56d527579183b2adc0fb0510ad2f7ed"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Android.apk",
+        "sha256": "7a499c055aa7555a0523101aaf22fc71af5103b2a269514792675ad5a51907e2"
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.6",
-    "tag": "v1.31.6",
+    "versao": "1.31.7",
+    "tag": "v1.31.7",
     "prerelease": false,
-    "publicado_em": "2026-11-29T01:27:13-03:00",
-    "notas": "### Adicionado\n- **Modo Autônomo no App Android (Direto no Celular · Sem PC Ligado) em `android/`:**\n  - Implementado servidor HTTP local embarcado (`LocalKdkServer.kt`), banco SQLite portátil no aparelho (`MobileDatabase.kt`) e motor nativo Google Ads API v26 REST + OAuth + Supabase (`GoogleAdsMobileEngine.kt`), com o build React (`frontend/dist`) embutido em `android/app/src/main/assets/frontend/`.\n  - Nova tela inicial (`ConnectActivity.kt` / `activity_connect.xml`) permitindo escolher livremente entre **\"Abrir Direto no Celular (Sem PC)\"** (para extrair dados e gerenciar campanhas na rua via 4G/5G sem computador ligado) e a conexão opcional ao **PC / Servidor Linux / VPS**.\n  - Adicionados botões diretos na tela inicial do celular para **Importar Backup (`.json`)** (`kdk_config_backup.json` exportado do PC) e **Buscar do Supabase**, trazendo todas as credenciais, tokens OAuth e contas Google Ads para o telefone em um toque.\n  - Adicionada limpeza segura de portas/sockets no fechamento (`onDestroy` / troca de modo em `KdkWebActivity.kt`) e suporte a auto-conexão lembrando o último modo utilizado (`ServerPrefs.kt`).\n\n### Alterado\n- Versão atualizada para `1.31.6` nos pacotes Windows, Linux e App Android (`versionCode 13106`), com atualização do `README.md` e `ANDROID.md`.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.6",
-    "sha256": "baa9cbd01b90c2ecd4964a7ec2861d7f78027db6d38a4c9ac6ae796b3f44b7dc",
+    "publicado_em": "2026-11-29T01:38:11-03:00",
+    "notas": "### Adicionado\n- **Filtro de campanhas já removidas oculto por padrão com botão Exibir/Ocultar (`GoogleAdsLive.tsx`, `Campanhas.tsx`, `useDataTable.ts`, `backend/routes.py`, `LocalKdkServer.kt`):**\n  - Na tela **Google Ads Ao Vivo**, campanhas com status `REMOVED` no Google Ads agora vêm ocultadas por padrão (`mostrarRemovidas = false`), selecionando automaticamente a primeira campanha ativa/pausada da conta, com botão **`Exibir removidas (N)` / `Ocultar removidas (N)`** logo acima do seletor.\n  - Na tela **Campanhas** (`/api/campanhas/data`, tanto no backend Python quanto no servidor embarcado Android `LocalKdkServer.kt`), campanhas removidas também ficam ocultas por padrão (`incluir_removidas=0`) com botão **`Exibir removidas` / `Ocultar removidas`** no cabeçalho e badge traduzido (`Removida`).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.7",
+    "sha256": "184e2e39659938c4349e33cf6fdd7c55926a0cef2ec539b9d677583a6a9ec241",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Portable.exe",
-        "sha256": "baa9cbd01b90c2ecd4964a7ec2861d7f78027db6d38a4c9ac6ae796b3f44b7dc",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Portable.exe",
+        "sha256": "184e2e39659938c4349e33cf6fdd7c55926a0cef2ec539b9d677583a6a9ec241",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Linux",
-        "sha256": "901e087612b105849834b30302f5d34d09f1480534a8b79fc5bf927a1c550bec",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Linux",
+        "sha256": "dcc3958c2d9887304dfe61f0b001eb1e0d00b980fd06888790129510e11720ad",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "e1edba8b7b49f5b95ed022eed90d419fa660847b5cd493470812eacd4268aeb7"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "7db0ad1b77402db358c89d0720b9a7a7b162cd4b00a6352ec93939ed54ad57dd"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.6/KDK_Ads_Manager_Android.apk",
-        "sha256": "b002b659ccecde286779f6f863cd23f7d56d527579183b2adc0fb0510ad2f7ed"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Android.apk",
+        "sha256": "7a499c055aa7555a0523101aaf22fc71af5103b2a269514792675ad5a51907e2"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "57975a5",
-    "mensagem": "feat(android): adiciona modo autônomo no celular sem depender de PC ligado (v1.31.6)",
-    "data": "2026-11-29T01:27:13-03:00"
+    "sha": "6769787",
+    "mensagem": "feat(campanhas): oculta campanhas já removidas por padrão com botão exibir/ocultar (v1.31.7)",
+    "data": "2026-11-29T01:38:11-03:00"
   }
 }
