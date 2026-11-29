@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.9",
-    "tag": "v1.31.9",
+    "versao": "1.31.10",
+    "tag": "v1.31.10",
     "prerelease": false,
-    "publicado_em": "2026-11-29T11:56:04-03:00",
-    "notas": "### Adicionado\n- **Piloto Automático Anti-Bloqueio (\"Auto-Blindagem de Veiculação\") pré-configurado e automático (`backend/google_ads_service.py`, `backend/google_routes.py`, `backend/updater_routes.py`, `Configuracoes.tsx`, `GoogleAdsLive.tsx`, App Android Autônomo):**\n  - Nova função `auditar_e_corrigir_campanha_google()` (e equivalente nativo Kotlin `GoogleAdsMobileEngine.auditarECorrigirCampanha()`) executada automaticamente ao publicar campanhas, ao ativar o Modo Urgente e em sincronizações do Google Ads Ao Vivo (com cache/throttle de 10 minutos e proteção de cota):\n    - Converte automaticamente públicos-alvo positivos presos em `Segmentação` para `Observação` (`AUDIENCE -> bidOnly=True`).\n    - Consulta `ad_group_criterion.position_estimates.first_page_cpc_micros` em campanhas `MANUAL_CPC` e ajusta automaticamente `cpc_bid_micros` quando abaixo do lance de 1ª página, dentro do teto de segurança configurável (`min(teto_cpc, máx(R$ 2,00, 25% do orçamento diário))`, padrão `R$ 6,00`) e ignorando outliers extremos (exibidos apenas como alerta).\n    - Remove exclusões geográficas e palavras negativas exatas idênticas que contradizem critérios positivos ativos.\n    - Alerta quando estratégias Smart Bidding não têm ações de conversão ativas e oferece promoção automática opcional para `MAXIMIZE_CONVERSION_VALUE` (`tROAS 3.0`) ao atingir `>= 15` conversões em 30 dias.\n  - Novos endpoints `GET/POST /api/sistema/blindagem` e `POST /api/google/campanhas/{customer_id}/{campaign_id}/auto-corrigir` (suportados também no `LocalKdkServer.kt` Android).\n  - Controles visuais completos ",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.9",
-    "sha256": "4b3762de682c2fedb3d2c1a12e29a4513875b7a85c3fe953086d4167f222f588",
+    "publicado_em": "2026-11-29T12:39:27-03:00",
+    "notas": "### Corrigido\n- **Contraste e respeito integral ao tema Claro/Escuro em gráficos Recharts e badges (`frontend/src/styles.css`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Eliminado o retângulo cinza claro (`fill=\"#ccc\"`) exibido no hover de gráficos `<BarChart>` (como *Por Tipo de Campanha*) no modo escuro, substituindo globalmente `.recharts-tooltip-cursor` por `var(--kdk-accent-soft)` e configurando `cursor` em todos os gráficos de barra e área.\n  - Adicionados estilos globais e `CustomPieTooltip` usando tokens `--kdk-surface`, `--kdk-text`, `--kdk-muted`, `--kdk-border` e `--kdk-border-strong`, garantindo que tooltips, eixos, linhas de grade e legendas acompanhem fielmente os modos Claro e Escuro sem alterar estrutura de cards, espaçamentos ou pop-ups.\n  - Substituídos badges com classe fixa `text-bg-dark` por `bg-body-secondary text-body-secondary border` em *Google Ads Ao Vivo* e *Relatórios* para manter leitura correta no tema claro.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.10",
+    "sha256": "93ca9cd2bf9e5c37b21aeb05381927d94e9ec1febaf23dc566e710d870929d30",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Portable.exe",
-        "sha256": "4b3762de682c2fedb3d2c1a12e29a4513875b7a85c3fe953086d4167f222f588",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Portable.exe",
+        "sha256": "93ca9cd2bf9e5c37b21aeb05381927d94e9ec1febaf23dc566e710d870929d30",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Linux",
-        "sha256": "10f6a949372af6bfa841c46db0456bbfaf8cc3f4495438589afe77685946fae5",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Linux",
+        "sha256": "a4274bc51a9116d5ba6082b2ac9a24ddb1cfc22755c680accfda1fc1ff1eb5f6",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "0b594b57e7b271f59c31f9ab9a2707185eec9d6f0421ae05a8e2dd4f9c651393"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "942749edb8abc557877ac265806249efc8ca06655fc42cfee15e7a41774163e3"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Android.apk",
-        "sha256": "207ae23cf51e9291735473eb9378f0798b116a1cff9f5be59fbdcad9848bb388"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Android.apk",
+        "sha256": "78c7c8cadeeefad6b75a24fe1d93c65f12a3e89c4bed3dcb658a02e13f9bb2cd"
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.9",
-    "tag": "v1.31.9",
+    "versao": "1.31.10",
+    "tag": "v1.31.10",
     "prerelease": false,
-    "publicado_em": "2026-11-29T11:56:04-03:00",
-    "notas": "### Adicionado\n- **Piloto Automático Anti-Bloqueio (\"Auto-Blindagem de Veiculação\") pré-configurado e automático (`backend/google_ads_service.py`, `backend/google_routes.py`, `backend/updater_routes.py`, `Configuracoes.tsx`, `GoogleAdsLive.tsx`, App Android Autônomo):**\n  - Nova função `auditar_e_corrigir_campanha_google()` (e equivalente nativo Kotlin `GoogleAdsMobileEngine.auditarECorrigirCampanha()`) executada automaticamente ao publicar campanhas, ao ativar o Modo Urgente e em sincronizações do Google Ads Ao Vivo (com cache/throttle de 10 minutos e proteção de cota):\n    - Converte automaticamente públicos-alvo positivos presos em `Segmentação` para `Observação` (`AUDIENCE -> bidOnly=True`).\n    - Consulta `ad_group_criterion.position_estimates.first_page_cpc_micros` em campanhas `MANUAL_CPC` e ajusta automaticamente `cpc_bid_micros` quando abaixo do lance de 1ª página, dentro do teto de segurança configurável (`min(teto_cpc, máx(R$ 2,00, 25% do orçamento diário))`, padrão `R$ 6,00`) e ignorando outliers extremos (exibidos apenas como alerta).\n    - Remove exclusões geográficas e palavras negativas exatas idênticas que contradizem critérios positivos ativos.\n    - Alerta quando estratégias Smart Bidding não têm ações de conversão ativas e oferece promoção automática opcional para `MAXIMIZE_CONVERSION_VALUE` (`tROAS 3.0`) ao atingir `>= 15` conversões em 30 dias.\n  - Novos endpoints `GET/POST /api/sistema/blindagem` e `POST /api/google/campanhas/{customer_id}/{campaign_id}/auto-corrigir` (suportados também no `LocalKdkServer.kt` Android).\n  - Controles visuais completos ",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.9",
-    "sha256": "4b3762de682c2fedb3d2c1a12e29a4513875b7a85c3fe953086d4167f222f588",
+    "publicado_em": "2026-11-29T12:39:27-03:00",
+    "notas": "### Corrigido\n- **Contraste e respeito integral ao tema Claro/Escuro em gráficos Recharts e badges (`frontend/src/styles.css`, `Dashboard.tsx`, `GoogleAdsLive.tsx`, `Relatorios.tsx`):**\n  - Eliminado o retângulo cinza claro (`fill=\"#ccc\"`) exibido no hover de gráficos `<BarChart>` (como *Por Tipo de Campanha*) no modo escuro, substituindo globalmente `.recharts-tooltip-cursor` por `var(--kdk-accent-soft)` e configurando `cursor` em todos os gráficos de barra e área.\n  - Adicionados estilos globais e `CustomPieTooltip` usando tokens `--kdk-surface`, `--kdk-text`, `--kdk-muted`, `--kdk-border` e `--kdk-border-strong`, garantindo que tooltips, eixos, linhas de grade e legendas acompanhem fielmente os modos Claro e Escuro sem alterar estrutura de cards, espaçamentos ou pop-ups.\n  - Substituídos badges com classe fixa `text-bg-dark` por `bg-body-secondary text-body-secondary border` em *Google Ads Ao Vivo* e *Relatórios* para manter leitura correta no tema claro.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.10",
+    "sha256": "93ca9cd2bf9e5c37b21aeb05381927d94e9ec1febaf23dc566e710d870929d30",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Portable.exe",
-        "sha256": "4b3762de682c2fedb3d2c1a12e29a4513875b7a85c3fe953086d4167f222f588",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Portable.exe",
+        "sha256": "93ca9cd2bf9e5c37b21aeb05381927d94e9ec1febaf23dc566e710d870929d30",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Linux",
-        "sha256": "10f6a949372af6bfa841c46db0456bbfaf8cc3f4495438589afe77685946fae5",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Linux",
+        "sha256": "a4274bc51a9116d5ba6082b2ac9a24ddb1cfc22755c680accfda1fc1ff1eb5f6",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "0b594b57e7b271f59c31f9ab9a2707185eec9d6f0421ae05a8e2dd4f9c651393"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "942749edb8abc557877ac265806249efc8ca06655fc42cfee15e7a41774163e3"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.9/KDK_Ads_Manager_Android.apk",
-        "sha256": "207ae23cf51e9291735473eb9378f0798b116a1cff9f5be59fbdcad9848bb388"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.10/KDK_Ads_Manager_Android.apk",
+        "sha256": "78c7c8cadeeefad6b75a24fe1d93c65f12a3e89c4bed3dcb658a02e13f9bb2cd"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "e395ec3",
-    "mensagem": "feat: adiciona piloto automatico anti-bloqueio para veiculacao no Google Ads (v1.31.9)",
-    "data": "2026-11-29T11:56:04-03:00"
+    "sha": "c9be106",
+    "mensagem": "fix: corrige hover dos graficos Recharts e badges no tema claro/escuro (v1.31.10)",
+    "data": "2026-11-29T12:39:27-03:00"
   }
 }
