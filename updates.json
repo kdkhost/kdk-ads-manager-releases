@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.7",
-    "tag": "v1.31.7",
+    "versao": "1.31.8",
+    "tag": "v1.31.8",
     "prerelease": false,
-    "publicado_em": "2026-11-29T01:38:11-03:00",
-    "notas": "### Adicionado\n- **Filtro de campanhas já removidas oculto por padrão com botão Exibir/Ocultar (`GoogleAdsLive.tsx`, `Campanhas.tsx`, `useDataTable.ts`, `backend/routes.py`, `LocalKdkServer.kt`):**\n  - Na tela **Google Ads Ao Vivo**, campanhas com status `REMOVED` no Google Ads agora vêm ocultadas por padrão (`mostrarRemovidas = false`), selecionando automaticamente a primeira campanha ativa/pausada da conta, com botão **`Exibir removidas (N)` / `Ocultar removidas (N)`** logo acima do seletor.\n  - Na tela **Campanhas** (`/api/campanhas/data`, tanto no backend Python quanto no servidor embarcado Android `LocalKdkServer.kt`), campanhas removidas também ficam ocultas por padrão (`incluir_removidas=0`) com botão **`Exibir removidas` / `Ocultar removidas`** no cabeçalho e badge traduzido (`Removida`).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.7",
-    "sha256": "184e2e39659938c4349e33cf6fdd7c55926a0cef2ec539b9d677583a6a9ec241",
+    "publicado_em": "2026-11-29T11:30:27-03:00",
+    "notas": "### Corrigido\n- **Públicos-alvo em Pesquisa configurados em modo Observação (`bidOnly = true`) ao vincular (`backend/google_ads_service.py`):**\n  - Corrigido `vincular_publico_google()` para garantir automaticamente `targetingSetting.targetRestrictions` com `AUDIENCE -> bidOnly: true` (Observação) quando uma lista de público é vinculada positivamente, evitando que listas de remarketing novas ou pequenas (`sizeForSearch = 0`) restrinjam a campanha em Segmentação e bloqueiem 100% das impressões.\n- **Mapa de IDs de Estados brasileiros no App Android autônomo (`android/.../GoogleAdsMobileEngine.kt`):**\n  - Alinhado `GEO_ID_TO_UF` exatamente com os `geoTargetConstants` oficiais usados pelo backend (`2076` = BR, `20106` = SP, `20102` = RJ, `20094` = MG, `20090` = DF, etc.).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.8",
+    "sha256": "136118c9986de76da1141cb52e38591c226b63d3e21e7935aad5da3b59fc2c8e",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Portable.exe",
-        "sha256": "184e2e39659938c4349e33cf6fdd7c55926a0cef2ec539b9d677583a6a9ec241",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Portable.exe",
+        "sha256": "136118c9986de76da1141cb52e38591c226b63d3e21e7935aad5da3b59fc2c8e",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Linux",
-        "sha256": "dcc3958c2d9887304dfe61f0b001eb1e0d00b980fd06888790129510e11720ad",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Linux",
+        "sha256": "d8cdd93344819c0de88804dd6de5b0c06cea6ecdbb22d9191513dd588e737d41",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "7db0ad1b77402db358c89d0720b9a7a7b162cd4b00a6352ec93939ed54ad57dd"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "79f311b9e7ad0cdea84574c10703784156ad45556ad0c65061f24f2a58e62dbc"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Android.apk",
-        "sha256": "7a499c055aa7555a0523101aaf22fc71af5103b2a269514792675ad5a51907e2"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Android.apk",
+        "sha256": "f7b5bc41634ed6c07537002c5f54e30ac95d3385ffe3bf09f49042262d0a32cf"
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.7",
-    "tag": "v1.31.7",
+    "versao": "1.31.8",
+    "tag": "v1.31.8",
     "prerelease": false,
-    "publicado_em": "2026-11-29T01:38:11-03:00",
-    "notas": "### Adicionado\n- **Filtro de campanhas já removidas oculto por padrão com botão Exibir/Ocultar (`GoogleAdsLive.tsx`, `Campanhas.tsx`, `useDataTable.ts`, `backend/routes.py`, `LocalKdkServer.kt`):**\n  - Na tela **Google Ads Ao Vivo**, campanhas com status `REMOVED` no Google Ads agora vêm ocultadas por padrão (`mostrarRemovidas = false`), selecionando automaticamente a primeira campanha ativa/pausada da conta, com botão **`Exibir removidas (N)` / `Ocultar removidas (N)`** logo acima do seletor.\n  - Na tela **Campanhas** (`/api/campanhas/data`, tanto no backend Python quanto no servidor embarcado Android `LocalKdkServer.kt`), campanhas removidas também ficam ocultas por padrão (`incluir_removidas=0`) com botão **`Exibir removidas` / `Ocultar removidas`** no cabeçalho e badge traduzido (`Removida`).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.7",
-    "sha256": "184e2e39659938c4349e33cf6fdd7c55926a0cef2ec539b9d677583a6a9ec241",
+    "publicado_em": "2026-11-29T11:30:27-03:00",
+    "notas": "### Corrigido\n- **Públicos-alvo em Pesquisa configurados em modo Observação (`bidOnly = true`) ao vincular (`backend/google_ads_service.py`):**\n  - Corrigido `vincular_publico_google()` para garantir automaticamente `targetingSetting.targetRestrictions` com `AUDIENCE -> bidOnly: true` (Observação) quando uma lista de público é vinculada positivamente, evitando que listas de remarketing novas ou pequenas (`sizeForSearch = 0`) restrinjam a campanha em Segmentação e bloqueiem 100% das impressões.\n- **Mapa de IDs de Estados brasileiros no App Android autônomo (`android/.../GoogleAdsMobileEngine.kt`):**\n  - Alinhado `GEO_ID_TO_UF` exatamente com os `geoTargetConstants` oficiais usados pelo backend (`2076` = BR, `20106` = SP, `20102` = RJ, `20094` = MG, `20090` = DF, etc.).",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.8",
+    "sha256": "136118c9986de76da1141cb52e38591c226b63d3e21e7935aad5da3b59fc2c8e",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Portable.exe",
-        "sha256": "184e2e39659938c4349e33cf6fdd7c55926a0cef2ec539b9d677583a6a9ec241",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Portable.exe",
+        "sha256": "136118c9986de76da1141cb52e38591c226b63d3e21e7935aad5da3b59fc2c8e",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Linux",
-        "sha256": "dcc3958c2d9887304dfe61f0b001eb1e0d00b980fd06888790129510e11720ad",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Linux",
+        "sha256": "d8cdd93344819c0de88804dd6de5b0c06cea6ecdbb22d9191513dd588e737d41",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "7db0ad1b77402db358c89d0720b9a7a7b162cd4b00a6352ec93939ed54ad57dd"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "79f311b9e7ad0cdea84574c10703784156ad45556ad0c65061f24f2a58e62dbc"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.7/KDK_Ads_Manager_Android.apk",
-        "sha256": "7a499c055aa7555a0523101aaf22fc71af5103b2a269514792675ad5a51907e2"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.8/KDK_Ads_Manager_Android.apk",
+        "sha256": "f7b5bc41634ed6c07537002c5f54e30ac95d3385ffe3bf09f49042262d0a32cf"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "6769787",
-    "mensagem": "feat(campanhas): oculta campanhas já removidas por padrão com botão exibir/ocultar (v1.31.7)",
-    "data": "2026-11-29T01:38:11-03:00"
+    "sha": "7c7b67f",
+    "mensagem": "fix(google-ads): força modo Observação ao vincular públicos e corrige IDs geo no Android (v1.31.8)",
+    "data": "2026-11-29T11:30:27-03:00"
   }
 }
