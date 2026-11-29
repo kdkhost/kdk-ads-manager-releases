@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.31.11",
-    "tag": "v1.31.11",
+    "versao": "1.32.0",
+    "tag": "v1.32.0",
     "prerelease": false,
-    "publicado_em": "2026-11-29T13:19:47-03:00",
-    "notas": "### Corrigido\n- **Login OAuth do Google Ads no App Android autônomo (`GoogleAdsMobileEngine.kt`, `LocalKdkServer.kt`, `KdkWebActivity.kt`, `AndroidManifest.xml`, `Configuracoes.tsx`):**\n  - Corrigido o erro `Unable to resolve host \"oauth2.googleapis.com\"` no retorno `http://127.0.0.1:8765/callback` quando o Android bloqueia rede/DNS em segundo plano enquanto o navegador está aberto: o código OAuth agora fica preservado (`pendingOAuthCode`) e é trocado em primeiro plano automaticamente ao retornar ao app (via novo deep link `kdkads://oauth` em `KdkWebActivity.onResume`/`onNewIntent` e polling de `/api/google/status`).\n  - Adicionado *retry* automático em `httpReq()` para falhas transitórias de DNS/soquete, `reuseAddress = true` + filtro de `/favicon.ico` no servidor de loopback `:8765`, e abertura automática do navegador em `/api/google/conectar`.\n  - Corrigido `oauthStatusStr` de `\"conectado\"` para `\"ok\"` (preenchendo `login_customer_id`, `nome_mcc` e `contas`), compatibilizando 100% com a tela **Configurações → Google Ads**, além de instruções claras sobre o aviso *\"O Google não verificou este app\"* (*Avançado → Acessar KDK Ads Manager → Continuar*).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.11",
-    "sha256": "9838383b19488e649495239ad0e07a4dbdf9f70fabe4afc5ae3f7e6275879f07",
+    "publicado_em": "2026-11-29T14:44:36-03:00",
+    "notas": "### Adicionado\n- **Copiloto IA Competitivo v2 (`backend/copilot_cloud_service.py`, `backend/ia_routes.py`, `backend/routes.py`, `Configuracoes.tsx`, `Publicacao.tsx`, `LocalKdkServer.kt`):**\n  - **Inteligência Competitiva de Nicho e Mesmo Tipo**: busca e extração de estrutura real de sites concorrentes do mesmo nicho (`_analisar_concorrentes_nicho` + `_extrair_resumo_html`) aliada à aprendizagem interna sobre campanhas locais do mesmo tipo e nicho (`_exemplos_anuncios_mesmo_tipo_e_nicho`).\n  - **Diretrizes Globais & por Campanha**: novos endpoints `GET/POST /api/ia/diretrizes` (incluindo suporte offline/mobile em `LocalKdkServer.kt`) e painel dedicado em **Configurações → IA** para definir tom de voz, concorrentes de referência, regras obrigatórias, provas sociais e palavras proibidas.\n  - **Modo \"Aprimorar anúncio atual\" + Força do Anúncio (0–100)**: botão dedicado para lapidar copy existente mantendo identidade e diagnóstico visual em tempo real (`_avaliar_forca_anuncio`) com checklist de melhorias, além de sugestões automáticas de frases de destaque, palavras-chave de alta intenção comercial (com editor em pílulas persistido em `Campanha.palavras_chave`) e roteiro completo de vídeo (gancho 5s, corpo 15s, CTA, título/descrição/tags YouTube).\n- **Estúdio de Mídia Completo — Imagens Animadas (GIF) e Vídeos / YouTube Opcional (`backend/fotos_routes.py`, `backend/image_specs.py`, `frontend/src/lib/videoComposer.ts`, `Publicacao.tsx`, `backend/google_ads_service.py`, `backend/google_routes.py`, `GoogleAdsLive.tsx`):**\n  - **Estúdio de Animação GIF (`POST /api/fotos/gerar-anima",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.0",
+    "sha256": "f2c8a022f30d244958cd5961599d97b0964226e924bdafd445d473015115a7a5",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Portable.exe",
-        "sha256": "9838383b19488e649495239ad0e07a4dbdf9f70fabe4afc5ae3f7e6275879f07",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Portable.exe",
+        "sha256": "f2c8a022f30d244958cd5961599d97b0964226e924bdafd445d473015115a7a5",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Linux",
-        "sha256": "7b6be1cc44f8f2382f3f3e5491b71fc4af2bed0d512fddcbfdbb6822f1da9700",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Linux",
+        "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "344ae7cd360eb607ee02e83861eb573f9f493a0243189aeddcb7cfa37bfa17ed"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Android.apk",
-        "sha256": "8182d2d9cea5f2d2af81703adc24608f4c2bf845b29aa151bdf15e4e88c25ebd"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Android.apk",
+        "sha256": "2bfacc4137d9c1d51cc7056b732221fe0f207bdc8bbe6aae9584743406830f8d"
       }
     }
   },
   "antecipada": {
-    "versao": "1.31.11",
-    "tag": "v1.31.11",
+    "versao": "1.32.0",
+    "tag": "v1.32.0",
     "prerelease": false,
-    "publicado_em": "2026-11-29T13:19:47-03:00",
-    "notas": "### Corrigido\n- **Login OAuth do Google Ads no App Android autônomo (`GoogleAdsMobileEngine.kt`, `LocalKdkServer.kt`, `KdkWebActivity.kt`, `AndroidManifest.xml`, `Configuracoes.tsx`):**\n  - Corrigido o erro `Unable to resolve host \"oauth2.googleapis.com\"` no retorno `http://127.0.0.1:8765/callback` quando o Android bloqueia rede/DNS em segundo plano enquanto o navegador está aberto: o código OAuth agora fica preservado (`pendingOAuthCode`) e é trocado em primeiro plano automaticamente ao retornar ao app (via novo deep link `kdkads://oauth` em `KdkWebActivity.onResume`/`onNewIntent` e polling de `/api/google/status`).\n  - Adicionado *retry* automático em `httpReq()` para falhas transitórias de DNS/soquete, `reuseAddress = true` + filtro de `/favicon.ico` no servidor de loopback `:8765`, e abertura automática do navegador em `/api/google/conectar`.\n  - Corrigido `oauthStatusStr` de `\"conectado\"` para `\"ok\"` (preenchendo `login_customer_id`, `nome_mcc` e `contas`), compatibilizando 100% com a tela **Configurações → Google Ads**, além de instruções claras sobre o aviso *\"O Google não verificou este app\"* (*Avançado → Acessar KDK Ads Manager → Continuar*).",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.31.11",
-    "sha256": "9838383b19488e649495239ad0e07a4dbdf9f70fabe4afc5ae3f7e6275879f07",
+    "publicado_em": "2026-11-29T14:44:36-03:00",
+    "notas": "### Adicionado\n- **Copiloto IA Competitivo v2 (`backend/copilot_cloud_service.py`, `backend/ia_routes.py`, `backend/routes.py`, `Configuracoes.tsx`, `Publicacao.tsx`, `LocalKdkServer.kt`):**\n  - **Inteligência Competitiva de Nicho e Mesmo Tipo**: busca e extração de estrutura real de sites concorrentes do mesmo nicho (`_analisar_concorrentes_nicho` + `_extrair_resumo_html`) aliada à aprendizagem interna sobre campanhas locais do mesmo tipo e nicho (`_exemplos_anuncios_mesmo_tipo_e_nicho`).\n  - **Diretrizes Globais & por Campanha**: novos endpoints `GET/POST /api/ia/diretrizes` (incluindo suporte offline/mobile em `LocalKdkServer.kt`) e painel dedicado em **Configurações → IA** para definir tom de voz, concorrentes de referência, regras obrigatórias, provas sociais e palavras proibidas.\n  - **Modo \"Aprimorar anúncio atual\" + Força do Anúncio (0–100)**: botão dedicado para lapidar copy existente mantendo identidade e diagnóstico visual em tempo real (`_avaliar_forca_anuncio`) com checklist de melhorias, além de sugestões automáticas de frases de destaque, palavras-chave de alta intenção comercial (com editor em pílulas persistido em `Campanha.palavras_chave`) e roteiro completo de vídeo (gancho 5s, corpo 15s, CTA, título/descrição/tags YouTube).\n- **Estúdio de Mídia Completo — Imagens Animadas (GIF) e Vídeos / YouTube Opcional (`backend/fotos_routes.py`, `backend/image_specs.py`, `frontend/src/lib/videoComposer.ts`, `Publicacao.tsx`, `backend/google_ads_service.py`, `backend/google_routes.py`, `GoogleAdsLive.tsx`):**\n  - **Estúdio de Animação GIF (`POST /api/fotos/gerar-anima",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.0",
+    "sha256": "f2c8a022f30d244958cd5961599d97b0964226e924bdafd445d473015115a7a5",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Portable.exe",
-        "sha256": "9838383b19488e649495239ad0e07a4dbdf9f70fabe4afc5ae3f7e6275879f07",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Portable.exe",
+        "sha256": "f2c8a022f30d244958cd5961599d97b0964226e924bdafd445d473015115a7a5",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Linux",
-        "sha256": "7b6be1cc44f8f2382f3f3e5491b71fc4af2bed0d512fddcbfdbb6822f1da9700",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Linux",
+        "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Linux.tar.gz",
-        "tar_sha256": "344ae7cd360eb607ee02e83861eb573f9f493a0243189aeddcb7cfa37bfa17ed"
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.31.11/KDK_Ads_Manager_Android.apk",
-        "sha256": "8182d2d9cea5f2d2af81703adc24608f4c2bf845b29aa151bdf15e4e88c25ebd"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.0/KDK_Ads_Manager_Android.apk",
+        "sha256": "2bfacc4137d9c1d51cc7056b732221fe0f207bdc8bbe6aae9584743406830f8d"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "bd57877",
-    "mensagem": "fix: corrige login OAuth Google, deep link e DNS no app Android (v1.31.11)",
-    "data": "2026-11-29T13:19:47-03:00"
+    "sha": "0d54d38",
+    "mensagem": "feat(copiloto): intelig\\u00eancia competitiva de nicho, diretrizes globais, GIFs animados e v\\u00eddeos YouTube (v1.32.0)",
+    "data": "2026-11-29T14:44:36-03:00"
   }
 }
