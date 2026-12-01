@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.32.5",
-    "tag": "v1.32.5",
+    "versao": "1.32.6",
+    "tag": "v1.32.6",
     "prerelease": false,
-    "publicado_em": "2026-12-01T12:14:01-03:00",
-    "notas": "### Corrigido\n- **Filtro de período da Dashboard e Resumo (`backend/google_ads_service.py`, `Dashboard.tsx`):**\n  - Substituídos os literais GAQL `DURING LAST_7_DAYS/LAST_14_DAYS/LAST_30_DAYS` (que excluíam o dia atual) por intervalos explícitos `segments.date BETWEEN` incluindo **hoje**, exibindo as métricas reais completas da conta selecionada.\n  - Adicionada proteção contra race condition ao alternar rapidamente conta/período na Dashboard e bloqueado o fallback de cache entre períodos diferentes.\n- **Copiloto IA — Google Gemini (`backend/copilot_cloud_service.py`, `frontend/src/lib/version.ts`):**\n  - Atualizado modelo padrão para **`gemini-3-flash-preview`** (ativo e rápido na API Gemini) e ampliado o fallback automático para tratar 404, 503 (sobrecarga) e timeout, filtrando modelos não textuais.\n\n### Adicionado\n- **Saldo em Depósito (Tempo Real) & Saldo Restante por Campanha na Dashboard (`backend/google_ads_service.py`, `Dashboard.tsx`):**\n  - Card de **Saldo em Depósito (Tempo Real)** de acordo com a conta selecionada (lido via `account_budget` oficial ou recarga manual Pix/Boleto com botão de edição SweetAlert2) e exibição do saldo em cada conta na lista lateral.\n  - Nova coluna **Saldo Restante** na tabela de campanhas mostrando o saldo restante do orçamento diário de hoje (`orçamento diário − gasto de hoje`).\n- **Evolução Diária (`Dashboard.tsx`):** série **Conversões** agora inicia ativada por padrão junto com Exibições, Interações e Cliques.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.5",
-    "sha256": "b23a69e88720a75d9a19fd923f9a8034613b7490299219b114701aeb4bd81555",
+    "publicado_em": "2026-12-01T12:21:42-03:00",
+    "notas": "### Corrigido\n- **Precisão absoluta em todos os filtros de período (`backend/google_ads_service.py`, `Dashboard.tsx`, `Relatorios.tsx`):**\n  - Fuso horário padronizado em `America/Sao_Paulo` para cálculo exato de todos os períodos (`TODAY`, `YESTERDAY`, `LAST_7_DAYS`, `LAST_14_DAYS`, `LAST_30_DAYS`, `THIS_MONTH`, `ALL_TIME`).\n  - Corrigida série diária no filtro `ALL_TIME` (intervalo finito `2020-01-01` até hoje exigido pela API Google Ads) e removido fallback de cache entre períodos distintos em `_fallback_resumo_sem_api`.\n  - Versionadas as chaves de cache local (`dash:v2:*` e `rel_metricas:v2:*`) para invalidar automaticamente dados antigos de períodos incorretos, adicionada proteção contra race condition em **Relatórios** e exibido o intervalo exato (`dd/mm/aaaa a dd/mm/aaaa`) ao lado do seletor de período na **Dashboard**.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.6",
+    "sha256": "08cf4e042c0667d1afdc5e13037ee63d4af8b7a6cec1c163b3e432cbedba7a71",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Portable.exe",
-        "sha256": "b23a69e88720a75d9a19fd923f9a8034613b7490299219b114701aeb4bd81555",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Portable.exe",
+        "sha256": "08cf4e042c0667d1afdc5e13037ee63d4af8b7a6cec1c163b3e432cbedba7a71",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Android.apk",
-        "sha256": "03673acd2dfc172878b4db3b446f085a5f0c28867521ec0a262c2e12eb907cd3"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Android.apk",
+        "sha256": "7894eeee55ae607a0827b59bb419c5a33b84e31e6e190fbeb8fd0dd163e50dc9"
       }
     }
   },
   "antecipada": {
-    "versao": "1.32.5",
-    "tag": "v1.32.5",
+    "versao": "1.32.6",
+    "tag": "v1.32.6",
     "prerelease": false,
-    "publicado_em": "2026-12-01T12:14:01-03:00",
-    "notas": "### Corrigido\n- **Filtro de período da Dashboard e Resumo (`backend/google_ads_service.py`, `Dashboard.tsx`):**\n  - Substituídos os literais GAQL `DURING LAST_7_DAYS/LAST_14_DAYS/LAST_30_DAYS` (que excluíam o dia atual) por intervalos explícitos `segments.date BETWEEN` incluindo **hoje**, exibindo as métricas reais completas da conta selecionada.\n  - Adicionada proteção contra race condition ao alternar rapidamente conta/período na Dashboard e bloqueado o fallback de cache entre períodos diferentes.\n- **Copiloto IA — Google Gemini (`backend/copilot_cloud_service.py`, `frontend/src/lib/version.ts`):**\n  - Atualizado modelo padrão para **`gemini-3-flash-preview`** (ativo e rápido na API Gemini) e ampliado o fallback automático para tratar 404, 503 (sobrecarga) e timeout, filtrando modelos não textuais.\n\n### Adicionado\n- **Saldo em Depósito (Tempo Real) & Saldo Restante por Campanha na Dashboard (`backend/google_ads_service.py`, `Dashboard.tsx`):**\n  - Card de **Saldo em Depósito (Tempo Real)** de acordo com a conta selecionada (lido via `account_budget` oficial ou recarga manual Pix/Boleto com botão de edição SweetAlert2) e exibição do saldo em cada conta na lista lateral.\n  - Nova coluna **Saldo Restante** na tabela de campanhas mostrando o saldo restante do orçamento diário de hoje (`orçamento diário − gasto de hoje`).\n- **Evolução Diária (`Dashboard.tsx`):** série **Conversões** agora inicia ativada por padrão junto com Exibições, Interações e Cliques.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.5",
-    "sha256": "b23a69e88720a75d9a19fd923f9a8034613b7490299219b114701aeb4bd81555",
+    "publicado_em": "2026-12-01T12:21:42-03:00",
+    "notas": "### Corrigido\n- **Precisão absoluta em todos os filtros de período (`backend/google_ads_service.py`, `Dashboard.tsx`, `Relatorios.tsx`):**\n  - Fuso horário padronizado em `America/Sao_Paulo` para cálculo exato de todos os períodos (`TODAY`, `YESTERDAY`, `LAST_7_DAYS`, `LAST_14_DAYS`, `LAST_30_DAYS`, `THIS_MONTH`, `ALL_TIME`).\n  - Corrigida série diária no filtro `ALL_TIME` (intervalo finito `2020-01-01` até hoje exigido pela API Google Ads) e removido fallback de cache entre períodos distintos em `_fallback_resumo_sem_api`.\n  - Versionadas as chaves de cache local (`dash:v2:*` e `rel_metricas:v2:*`) para invalidar automaticamente dados antigos de períodos incorretos, adicionada proteção contra race condition em **Relatórios** e exibido o intervalo exato (`dd/mm/aaaa a dd/mm/aaaa`) ao lado do seletor de período na **Dashboard**.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.6",
+    "sha256": "08cf4e042c0667d1afdc5e13037ee63d4af8b7a6cec1c163b3e432cbedba7a71",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Portable.exe",
-        "sha256": "b23a69e88720a75d9a19fd923f9a8034613b7490299219b114701aeb4bd81555",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Portable.exe",
+        "sha256": "08cf4e042c0667d1afdc5e13037ee63d4af8b7a6cec1c163b3e432cbedba7a71",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Android.apk",
-        "sha256": "03673acd2dfc172878b4db3b446f085a5f0c28867521ec0a262c2e12eb907cd3"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Android.apk",
+        "sha256": "7894eeee55ae607a0827b59bb419c5a33b84e31e6e190fbeb8fd0dd163e50dc9"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "b097f64",
-    "mensagem": "fix(dashboard,ia): corrige período incluindo hoje, exibe saldo em depósito/restante, ativa Conversões e corrige Gemini (v1.32.5)",
-    "data": "2026-12-01T12:14:01-03:00"
+    "sha": "d42ea3d",
+    "mensagem": "fix(periodos): garante precisão exata em todos os filtros de período, fuso Brasília e invalidação de cache (v1.32.6)",
+    "data": "2026-12-01T12:21:42-03:00"
   }
 }
