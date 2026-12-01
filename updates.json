@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.32.4",
-    "tag": "v1.32.4",
+    "versao": "1.32.5",
+    "tag": "v1.32.5",
     "prerelease": false,
-    "publicado_em": "2026-11-29T15:51:02-03:00",
-    "notas": "### Corrigido\n- **Modelo padrão Google Gemini e fallback automático (`backend/copilot_cloud_service.py`, `frontend/src/lib/version.ts`):**\n  - Substituído o modelo inválido `gemini-3.0-flash` pelo modelo estável ativo **`gemini-2.5-flash`** (com `gemini-2.5-pro`, `gemini-2.0-flash` e `gemini-2.0-flash-lite` na lista).\n  - Contas que tinham `gemini-3.0-flash` salvo nas configurações agora são redirecionadas automaticamente para `gemini-2.5-flash`, e o fallback automático (`_chamar_com_fallback_modelo`) passa a testar modelos ativos da conta caso algum modelo retorne 404/indisponível.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.4",
-    "sha256": "ade02d9730ec318dd41cda9e940511ada2366f50d25200011951da0629c72ba6",
+    "publicado_em": "2026-12-01T12:14:01-03:00",
+    "notas": "### Corrigido\n- **Filtro de período da Dashboard e Resumo (`backend/google_ads_service.py`, `Dashboard.tsx`):**\n  - Substituídos os literais GAQL `DURING LAST_7_DAYS/LAST_14_DAYS/LAST_30_DAYS` (que excluíam o dia atual) por intervalos explícitos `segments.date BETWEEN` incluindo **hoje**, exibindo as métricas reais completas da conta selecionada.\n  - Adicionada proteção contra race condition ao alternar rapidamente conta/período na Dashboard e bloqueado o fallback de cache entre períodos diferentes.\n- **Copiloto IA — Google Gemini (`backend/copilot_cloud_service.py`, `frontend/src/lib/version.ts`):**\n  - Atualizado modelo padrão para **`gemini-3-flash-preview`** (ativo e rápido na API Gemini) e ampliado o fallback automático para tratar 404, 503 (sobrecarga) e timeout, filtrando modelos não textuais.\n\n### Adicionado\n- **Saldo em Depósito (Tempo Real) & Saldo Restante por Campanha na Dashboard (`backend/google_ads_service.py`, `Dashboard.tsx`):**\n  - Card de **Saldo em Depósito (Tempo Real)** de acordo com a conta selecionada (lido via `account_budget` oficial ou recarga manual Pix/Boleto com botão de edição SweetAlert2) e exibição do saldo em cada conta na lista lateral.\n  - Nova coluna **Saldo Restante** na tabela de campanhas mostrando o saldo restante do orçamento diário de hoje (`orçamento diário − gasto de hoje`).\n- **Evolução Diária (`Dashboard.tsx`):** série **Conversões** agora inicia ativada por padrão junto com Exibições, Interações e Cliques.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.5",
+    "sha256": "b23a69e88720a75d9a19fd923f9a8034613b7490299219b114701aeb4bd81555",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Portable.exe",
-        "sha256": "ade02d9730ec318dd41cda9e940511ada2366f50d25200011951da0629c72ba6",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Portable.exe",
+        "sha256": "b23a69e88720a75d9a19fd923f9a8034613b7490299219b114701aeb4bd81555",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Android.apk",
-        "sha256": "d00dc59547f11f5c45d56c88b79e1ed96b56282fd745b048790cec8647066034"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Android.apk",
+        "sha256": "03673acd2dfc172878b4db3b446f085a5f0c28867521ec0a262c2e12eb907cd3"
       }
     }
   },
   "antecipada": {
-    "versao": "1.32.4",
-    "tag": "v1.32.4",
+    "versao": "1.32.5",
+    "tag": "v1.32.5",
     "prerelease": false,
-    "publicado_em": "2026-11-29T15:51:02-03:00",
-    "notas": "### Corrigido\n- **Modelo padrão Google Gemini e fallback automático (`backend/copilot_cloud_service.py`, `frontend/src/lib/version.ts`):**\n  - Substituído o modelo inválido `gemini-3.0-flash` pelo modelo estável ativo **`gemini-2.5-flash`** (com `gemini-2.5-pro`, `gemini-2.0-flash` e `gemini-2.0-flash-lite` na lista).\n  - Contas que tinham `gemini-3.0-flash` salvo nas configurações agora são redirecionadas automaticamente para `gemini-2.5-flash`, e o fallback automático (`_chamar_com_fallback_modelo`) passa a testar modelos ativos da conta caso algum modelo retorne 404/indisponível.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.4",
-    "sha256": "ade02d9730ec318dd41cda9e940511ada2366f50d25200011951da0629c72ba6",
+    "publicado_em": "2026-12-01T12:14:01-03:00",
+    "notas": "### Corrigido\n- **Filtro de período da Dashboard e Resumo (`backend/google_ads_service.py`, `Dashboard.tsx`):**\n  - Substituídos os literais GAQL `DURING LAST_7_DAYS/LAST_14_DAYS/LAST_30_DAYS` (que excluíam o dia atual) por intervalos explícitos `segments.date BETWEEN` incluindo **hoje**, exibindo as métricas reais completas da conta selecionada.\n  - Adicionada proteção contra race condition ao alternar rapidamente conta/período na Dashboard e bloqueado o fallback de cache entre períodos diferentes.\n- **Copiloto IA — Google Gemini (`backend/copilot_cloud_service.py`, `frontend/src/lib/version.ts`):**\n  - Atualizado modelo padrão para **`gemini-3-flash-preview`** (ativo e rápido na API Gemini) e ampliado o fallback automático para tratar 404, 503 (sobrecarga) e timeout, filtrando modelos não textuais.\n\n### Adicionado\n- **Saldo em Depósito (Tempo Real) & Saldo Restante por Campanha na Dashboard (`backend/google_ads_service.py`, `Dashboard.tsx`):**\n  - Card de **Saldo em Depósito (Tempo Real)** de acordo com a conta selecionada (lido via `account_budget` oficial ou recarga manual Pix/Boleto com botão de edição SweetAlert2) e exibição do saldo em cada conta na lista lateral.\n  - Nova coluna **Saldo Restante** na tabela de campanhas mostrando o saldo restante do orçamento diário de hoje (`orçamento diário − gasto de hoje`).\n- **Evolução Diária (`Dashboard.tsx`):** série **Conversões** agora inicia ativada por padrão junto com Exibições, Interações e Cliques.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.5",
+    "sha256": "b23a69e88720a75d9a19fd923f9a8034613b7490299219b114701aeb4bd81555",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Portable.exe",
-        "sha256": "ade02d9730ec318dd41cda9e940511ada2366f50d25200011951da0629c72ba6",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Portable.exe",
+        "sha256": "b23a69e88720a75d9a19fd923f9a8034613b7490299219b114701aeb4bd81555",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.4/KDK_Ads_Manager_Android.apk",
-        "sha256": "d00dc59547f11f5c45d56c88b79e1ed96b56282fd745b048790cec8647066034"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.5/KDK_Ads_Manager_Android.apk",
+        "sha256": "03673acd2dfc172878b4db3b446f085a5f0c28867521ec0a262c2e12eb907cd3"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "4ddf333",
-    "mensagem": "fix(ia): corrigir modelo padrão Google Gemini (gemini-2.5-flash) e fallback automático (v1.32.4)",
-    "data": "2026-11-29T15:51:02-03:00"
+    "sha": "b097f64",
+    "mensagem": "fix(dashboard,ia): corrige período incluindo hoje, exibe saldo em depósito/restante, ativa Conversões e corrige Gemini (v1.32.5)",
+    "data": "2026-12-01T12:14:01-03:00"
   }
 }
