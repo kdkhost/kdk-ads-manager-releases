@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.32.6",
-    "tag": "v1.32.6",
+    "versao": "1.32.7",
+    "tag": "v1.32.7",
     "prerelease": false,
-    "publicado_em": "2026-12-01T12:21:42-03:00",
-    "notas": "### Corrigido\n- **Precisão absoluta em todos os filtros de período (`backend/google_ads_service.py`, `Dashboard.tsx`, `Relatorios.tsx`):**\n  - Fuso horário padronizado em `America/Sao_Paulo` para cálculo exato de todos os períodos (`TODAY`, `YESTERDAY`, `LAST_7_DAYS`, `LAST_14_DAYS`, `LAST_30_DAYS`, `THIS_MONTH`, `ALL_TIME`).\n  - Corrigida série diária no filtro `ALL_TIME` (intervalo finito `2020-01-01` até hoje exigido pela API Google Ads) e removido fallback de cache entre períodos distintos em `_fallback_resumo_sem_api`.\n  - Versionadas as chaves de cache local (`dash:v2:*` e `rel_metricas:v2:*`) para invalidar automaticamente dados antigos de períodos incorretos, adicionada proteção contra race condition em **Relatórios** e exibido o intervalo exato (`dd/mm/aaaa a dd/mm/aaaa`) ao lado do seletor de período na **Dashboard**.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.6",
-    "sha256": "08cf4e042c0667d1afdc5e13037ee63d4af8b7a6cec1c163b3e432cbedba7a71",
+    "publicado_em": "2026-12-03T00:30:03-03:00",
+    "notas": "### Corrigido e Aprimorado\n- **Central de Relatórios Profissionais (`backend/report_export.py`, `backend/routes.py`, `Relatorios.tsx`, `api.ts`):**\n  - Integração completa dos dados reais do **Google Ads** da empresa e período exato selecionados (`customer_id` + `periodo`) na exportação: Resumo Executivo com Saldo em Depósito em tempo real, Desempenho por Conta, Desempenho por Campanha (com orçamento diário e saldo restante de hoje), Evolução Diária, Dispositivos, além de Cliques e Leads (CRM local).\n  - Novo escopo **Desempenho Google Ads** somado a **Relatório Completo**, **Somente Cliques** e **Somente Leads**.\n  - **PDF executivo** redesenhado com cartões KPI coloridos no topo, subtítulo com empresa e intervalo exato de datas e tabelas zebradas com paginação.\n  - **HTML interativo** com grid de KPIs, busca, ordenação, paginação, impressão limpa e exportação CSV em UTF-8 puro.\n  - **XLSX (Excel)** com abas nomeadas dinamicamente (`Resumo`, `Campanhas Google Ads`, `Evolucao Diaria`, `Dispositivos`, `Cliques CRM`, `Leads CRM`), cabeçalho estilizado e validação XML rigorosa.\n  - **DOCX (Word)** corrigido com vínculo `word/_rels/document.xml.rels` para `styles.xml` e `w:gridSpan` correto em tabelas sem registros.\n  - **UTF-8 estritamente sem BOM** validado em todos os 5 formatos (CSV, XLSX, PDF, HTML, DOCX) e em todos os arquivos do repositório.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.7",
+    "sha256": "034eb7027bee76b351b4d3a4ce4398b7415d928906c1449625c9db15bc90ea18",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Portable.exe",
-        "sha256": "08cf4e042c0667d1afdc5e13037ee63d4af8b7a6cec1c163b3e432cbedba7a71",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Portable.exe",
+        "sha256": "034eb7027bee76b351b4d3a4ce4398b7415d928906c1449625c9db15bc90ea18",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Android.apk",
-        "sha256": "7894eeee55ae607a0827b59bb419c5a33b84e31e6e190fbeb8fd0dd163e50dc9"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Android.apk",
+        "sha256": "cf72dc8237b2066149ae46792430935b692d8fd414b70c84435e4d331570cbb9"
       }
     }
   },
   "antecipada": {
-    "versao": "1.32.6",
-    "tag": "v1.32.6",
+    "versao": "1.32.7",
+    "tag": "v1.32.7",
     "prerelease": false,
-    "publicado_em": "2026-12-01T12:21:42-03:00",
-    "notas": "### Corrigido\n- **Precisão absoluta em todos os filtros de período (`backend/google_ads_service.py`, `Dashboard.tsx`, `Relatorios.tsx`):**\n  - Fuso horário padronizado em `America/Sao_Paulo` para cálculo exato de todos os períodos (`TODAY`, `YESTERDAY`, `LAST_7_DAYS`, `LAST_14_DAYS`, `LAST_30_DAYS`, `THIS_MONTH`, `ALL_TIME`).\n  - Corrigida série diária no filtro `ALL_TIME` (intervalo finito `2020-01-01` até hoje exigido pela API Google Ads) e removido fallback de cache entre períodos distintos em `_fallback_resumo_sem_api`.\n  - Versionadas as chaves de cache local (`dash:v2:*` e `rel_metricas:v2:*`) para invalidar automaticamente dados antigos de períodos incorretos, adicionada proteção contra race condition em **Relatórios** e exibido o intervalo exato (`dd/mm/aaaa a dd/mm/aaaa`) ao lado do seletor de período na **Dashboard**.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.6",
-    "sha256": "08cf4e042c0667d1afdc5e13037ee63d4af8b7a6cec1c163b3e432cbedba7a71",
+    "publicado_em": "2026-12-03T00:30:03-03:00",
+    "notas": "### Corrigido e Aprimorado\n- **Central de Relatórios Profissionais (`backend/report_export.py`, `backend/routes.py`, `Relatorios.tsx`, `api.ts`):**\n  - Integração completa dos dados reais do **Google Ads** da empresa e período exato selecionados (`customer_id` + `periodo`) na exportação: Resumo Executivo com Saldo em Depósito em tempo real, Desempenho por Conta, Desempenho por Campanha (com orçamento diário e saldo restante de hoje), Evolução Diária, Dispositivos, além de Cliques e Leads (CRM local).\n  - Novo escopo **Desempenho Google Ads** somado a **Relatório Completo**, **Somente Cliques** e **Somente Leads**.\n  - **PDF executivo** redesenhado com cartões KPI coloridos no topo, subtítulo com empresa e intervalo exato de datas e tabelas zebradas com paginação.\n  - **HTML interativo** com grid de KPIs, busca, ordenação, paginação, impressão limpa e exportação CSV em UTF-8 puro.\n  - **XLSX (Excel)** com abas nomeadas dinamicamente (`Resumo`, `Campanhas Google Ads`, `Evolucao Diaria`, `Dispositivos`, `Cliques CRM`, `Leads CRM`), cabeçalho estilizado e validação XML rigorosa.\n  - **DOCX (Word)** corrigido com vínculo `word/_rels/document.xml.rels` para `styles.xml` e `w:gridSpan` correto em tabelas sem registros.\n  - **UTF-8 estritamente sem BOM** validado em todos os 5 formatos (CSV, XLSX, PDF, HTML, DOCX) e em todos os arquivos do repositório.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.7",
+    "sha256": "034eb7027bee76b351b4d3a4ce4398b7415d928906c1449625c9db15bc90ea18",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Portable.exe",
-        "sha256": "08cf4e042c0667d1afdc5e13037ee63d4af8b7a6cec1c163b3e432cbedba7a71",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Portable.exe",
+        "sha256": "034eb7027bee76b351b4d3a4ce4398b7415d928906c1449625c9db15bc90ea18",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.6/KDK_Ads_Manager_Android.apk",
-        "sha256": "7894eeee55ae607a0827b59bb419c5a33b84e31e6e190fbeb8fd0dd163e50dc9"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Android.apk",
+        "sha256": "cf72dc8237b2066149ae46792430935b692d8fd414b70c84435e4d331570cbb9"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "d42ea3d",
-    "mensagem": "fix(periodos): garante precisão exata em todos os filtros de período, fuso Brasília e invalidação de cache (v1.32.6)",
-    "data": "2026-12-01T12:21:42-03:00"
+    "sha": "ba2d7c0",
+    "mensagem": "feat(relatorios): relatórios profissionais completos com Google Ads, saldo, KPIs e UTF-8 sem BOM (v1.32.7)",
+    "data": "2026-12-03T00:30:03-03:00"
   }
 }
