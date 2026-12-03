@@ -1,70 +1,70 @@
 {
   "app": "KDK Ads Manager",
   "estavel": {
-    "versao": "1.32.7",
-    "tag": "v1.32.7",
+    "versao": "1.32.8",
+    "tag": "v1.32.8",
     "prerelease": false,
-    "publicado_em": "2026-12-03T00:30:03-03:00",
-    "notas": "### Corrigido e Aprimorado\n- **Central de Relatórios Profissionais (`backend/report_export.py`, `backend/routes.py`, `Relatorios.tsx`, `api.ts`):**\n  - Integração completa dos dados reais do **Google Ads** da empresa e período exato selecionados (`customer_id` + `periodo`) na exportação: Resumo Executivo com Saldo em Depósito em tempo real, Desempenho por Conta, Desempenho por Campanha (com orçamento diário e saldo restante de hoje), Evolução Diária, Dispositivos, além de Cliques e Leads (CRM local).\n  - Novo escopo **Desempenho Google Ads** somado a **Relatório Completo**, **Somente Cliques** e **Somente Leads**.\n  - **PDF executivo** redesenhado com cartões KPI coloridos no topo, subtítulo com empresa e intervalo exato de datas e tabelas zebradas com paginação.\n  - **HTML interativo** com grid de KPIs, busca, ordenação, paginação, impressão limpa e exportação CSV em UTF-8 puro.\n  - **XLSX (Excel)** com abas nomeadas dinamicamente (`Resumo`, `Campanhas Google Ads`, `Evolucao Diaria`, `Dispositivos`, `Cliques CRM`, `Leads CRM`), cabeçalho estilizado e validação XML rigorosa.\n  - **DOCX (Word)** corrigido com vínculo `word/_rels/document.xml.rels` para `styles.xml` e `w:gridSpan` correto em tabelas sem registros.\n  - **UTF-8 estritamente sem BOM** validado em todos os 5 formatos (CSV, XLSX, PDF, HTML, DOCX) e em todos os arquivos do repositório.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.7",
-    "sha256": "034eb7027bee76b351b4d3a4ce4398b7415d928906c1449625c9db15bc90ea18",
+    "publicado_em": "2026-12-03T00:55:44-03:00",
+    "notas": "### Corrigido\n- **Relatório CSV sem BOM e compatível com Excel Windows (`backend/report_export.py`):**\n  - Codificação ajustada para `windows-1252` (`cp1252`, sem BOM), eliminando definitivamente a quebra de acentos (`RelatÃ³rio`, `ExibiÃ§Ãµes`, `PerÃ­odo`) ao abrir o `.csv` diretamente no Microsoft Excel do Windows.\n  - Cabeçalho reorganizado em 2 colunas limpas (`Campo;Valor`) e seções claramente delimitadas (`=== RESUMO EXECUTIVO ===`, `=== DESEMPENHO DAS CAMPANHAS ===`, etc.).\n\n### Adicionado\n- **Alerta Visual de Saldo Crítico (< R$ 10,00) (`Dashboard.tsx`, `Relatorios.tsx`):**\n  - Card de **Saldo em Depósito / Saldo Google Ads** agora exibe borda vermelha, ícone de alerta, **badge vermelho** (`SALDO CRÍTICO (< R$ 10,00)`) e dispara notificação **Toastr** automática sempre que o saldo de uma conta ficar abaixo de R$ 10,00, evitando pausas inesperadas e perda de dias de vendas.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.8",
+    "sha256": "a2996b941d4796f442cf577e46de8193c3db43691d4d123d924b627cae382686",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Portable.exe",
-        "sha256": "034eb7027bee76b351b4d3a4ce4398b7415d928906c1449625c9db15bc90ea18",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Portable.exe",
+        "sha256": "a2996b941d4796f442cf577e46de8193c3db43691d4d123d924b627cae382686",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Android.apk",
-        "sha256": "cf72dc8237b2066149ae46792430935b692d8fd414b70c84435e4d331570cbb9"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Android.apk",
+        "sha256": "24e8d07f3c57b7142e128654f1a5fe261eb32e469adbde33a0a83a0ae486dd6e"
       }
     }
   },
   "antecipada": {
-    "versao": "1.32.7",
-    "tag": "v1.32.7",
+    "versao": "1.32.8",
+    "tag": "v1.32.8",
     "prerelease": false,
-    "publicado_em": "2026-12-03T00:30:03-03:00",
-    "notas": "### Corrigido e Aprimorado\n- **Central de Relatórios Profissionais (`backend/report_export.py`, `backend/routes.py`, `Relatorios.tsx`, `api.ts`):**\n  - Integração completa dos dados reais do **Google Ads** da empresa e período exato selecionados (`customer_id` + `periodo`) na exportação: Resumo Executivo com Saldo em Depósito em tempo real, Desempenho por Conta, Desempenho por Campanha (com orçamento diário e saldo restante de hoje), Evolução Diária, Dispositivos, além de Cliques e Leads (CRM local).\n  - Novo escopo **Desempenho Google Ads** somado a **Relatório Completo**, **Somente Cliques** e **Somente Leads**.\n  - **PDF executivo** redesenhado com cartões KPI coloridos no topo, subtítulo com empresa e intervalo exato de datas e tabelas zebradas com paginação.\n  - **HTML interativo** com grid de KPIs, busca, ordenação, paginação, impressão limpa e exportação CSV em UTF-8 puro.\n  - **XLSX (Excel)** com abas nomeadas dinamicamente (`Resumo`, `Campanhas Google Ads`, `Evolucao Diaria`, `Dispositivos`, `Cliques CRM`, `Leads CRM`), cabeçalho estilizado e validação XML rigorosa.\n  - **DOCX (Word)** corrigido com vínculo `word/_rels/document.xml.rels` para `styles.xml` e `w:gridSpan` correto em tabelas sem registros.\n  - **UTF-8 estritamente sem BOM** validado em todos os 5 formatos (CSV, XLSX, PDF, HTML, DOCX) e em todos os arquivos do repositório.",
-    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Portable.exe",
-    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.7",
-    "sha256": "034eb7027bee76b351b4d3a4ce4398b7415d928906c1449625c9db15bc90ea18",
+    "publicado_em": "2026-12-03T00:55:44-03:00",
+    "notas": "### Corrigido\n- **Relatório CSV sem BOM e compatível com Excel Windows (`backend/report_export.py`):**\n  - Codificação ajustada para `windows-1252` (`cp1252`, sem BOM), eliminando definitivamente a quebra de acentos (`RelatÃ³rio`, `ExibiÃ§Ãµes`, `PerÃ­odo`) ao abrir o `.csv` diretamente no Microsoft Excel do Windows.\n  - Cabeçalho reorganizado em 2 colunas limpas (`Campo;Valor`) e seções claramente delimitadas (`=== RESUMO EXECUTIVO ===`, `=== DESEMPENHO DAS CAMPANHAS ===`, etc.).\n\n### Adicionado\n- **Alerta Visual de Saldo Crítico (< R$ 10,00) (`Dashboard.tsx`, `Relatorios.tsx`):**\n  - Card de **Saldo em Depósito / Saldo Google Ads** agora exibe borda vermelha, ícone de alerta, **badge vermelho** (`SALDO CRÍTICO (< R$ 10,00)`) e dispara notificação **Toastr** automática sempre que o saldo de uma conta ficar abaixo de R$ 10,00, evitando pausas inesperadas e perda de dias de vendas.",
+    "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Portable.exe",
+    "release_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/tag/v1.32.8",
+    "sha256": "a2996b941d4796f442cf577e46de8193c3db43691d4d123d924b627cae382686",
     "plataformas": {
       "windows": {
         "asset": "KDK_Ads_Manager_Portable.exe",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Portable.exe",
-        "sha256": "034eb7027bee76b351b4d3a4ce4398b7415d928906c1449625c9db15bc90ea18",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Portable.exe",
+        "sha256": "a2996b941d4796f442cf577e46de8193c3db43691d4d123d924b627cae382686",
         "assinado_digitalmente": false
       },
       "linux": {
         "asset": "KDK_Ads_Manager_Linux",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Linux",
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Linux",
         "sha256": "f2b5c5a972530e21cd61b390e6ff6657263980d7e76bb81c297fc749ac214907",
         "tar_asset": "KDK_Ads_Manager_Linux.tar.gz",
-        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Linux.tar.gz",
+        "tar_download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Linux.tar.gz",
         "tar_sha256": "cdbf92173bb57280a347870e08c88db42f249aede762c3d5821690e7588200e0"
       },
       "android": {
         "asset": "KDK_Ads_Manager_Android.apk",
-        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.7/KDK_Ads_Manager_Android.apk",
-        "sha256": "cf72dc8237b2066149ae46792430935b692d8fd414b70c84435e4d331570cbb9"
+        "download_url": "https://github.com/kdkhost/kdk-ads-manager-releases/releases/download/v1.32.8/KDK_Ads_Manager_Android.apk",
+        "sha256": "24e8d07f3c57b7142e128654f1a5fe261eb32e469adbde33a0a83a0ae486dd6e"
       }
     }
   },
   "ultimo_commit": {
-    "sha": "ba2d7c0",
-    "mensagem": "feat(relatorios): relatórios profissionais completos com Google Ads, saldo, KPIs e UTF-8 sem BOM (v1.32.7)",
-    "data": "2026-12-03T00:30:03-03:00"
+    "sha": "efca7f9",
+    "mensagem": "fix(csv,saldo): corrige acentos/estrutura do CSV sem BOM para Excel e adiciona alerta visual de saldo < R$ 10 (v1.32.8)",
+    "data": "2026-12-03T00:55:44-03:00"
   }
 }
